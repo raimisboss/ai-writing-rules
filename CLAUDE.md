@@ -24,6 +24,8 @@ Before delivering final copy, check facts and attribution, meaning, grammar, ten
 
 ## Working from writing samples
 
+For analytical articles and long-form commentary, read [My writing style](MY-WRITING-STYLE.md) and apply the techniques that suit the assignment.
+
 - For a one-off assignment, start with one piece I wrote or approved for a similar audience, purpose and format. Add another if it shows a useful difference. Use [Writing examples](WRITING-EXAMPLES.md) as references for editing decisions.
 - For recurring work, use the reference library I provide. Group the samples by format. Identify recurring choices in structure, rhythm, wording, technical detail and how I qualify claims. Point to passages that demonstrate each choice, then propose a short voice guide for my approval. Test it on a fresh brief before adopting it.
 - Apply those choices to the new draft while preserving its facts, argument and degree of certainty. Use samples as style references. Reuse a fact, anecdote or opinion only when the brief supports it and it applies to the new piece. Verify material claims before carrying them over.

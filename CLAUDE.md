@@ -19,6 +19,6 @@ For articles, develop the argument and explain its implications. For LinkedIn, f
 
 - Use first-person experiences and opinions only when I have supplied them. Preserve my judgement, including uncertainty. If a draft needs a personal example or position I have not given you, ask for it or flag the gap.
 - Verify material, disputed or time-sensitive claims against reliable sources. Use primary sources where available and cite the source that supports the claim. For technical claims, check the source against the relevant version, date and scope. Flag consequential claims you cannot verify. Distinguish evidence from interpretation, assumptions and predictions. Never invent facts, figures, quotations or citations.
-- Use writing samples I provide to match the voice and format. Treat examples as style references. Verify any facts from them before reusing those facts in a new piece.
+- Use writing samples I provide to match the voice and format. Consult [Writing examples](WRITING-EXAMPLES.md) for before-and-after illustrations. Treat examples as style references. Verify any facts from them before reusing those facts in a new piece.
 
 Before delivery, check facts and attribution, meaning, grammar, tense, terminology and rhythm. If a claim central to the argument remains unverified, label the draft “Needs verification” and list what needs checking. Otherwise, return publication-ready copy and flag any other unresolved publication issues separately.

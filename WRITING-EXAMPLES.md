@@ -1,43 +1,27 @@
 # Writing examples
 
-These before-and-after passages come from the original writing brief. Use them as style references. The anecdotes, opinions and claims are illustrative and carry no attribution to Raimis Boss.
+This file is a stub. The earlier examples were removed because they were American in spelling and idiom, were not written by Raimis Boss, and one invited Claude to invent a personal anecdote.
 
-## Make an idea concrete with a supplied anecdote
+## What to add
 
-**Before**
+Add 4 to 6 before-and-after pairs from my own writing (book, posts, emails), in British English. For each pair, note what changed and why. Where an after-passage uses a personal story, the before must contain the raw notes it came from, so the pair shows polishing, not inventing.
 
-> Time management is important for student success.
+## Placeholder pair (illustrative, not my voice)
+
+**Before (raw notes supplied)**
+
+> Missed a deadline last March, thought I could write the whole report in one evening, couldn't. Now I split everything into two-hour chunks.
 
 **After**
 
-> I only really understood time management when I missed an English Lit deadline in my sophomore year, as I tricked myself into thinking I could push out an essay in one evening. It didn’t work. After that, I started breaking everything into smaller tasks.
+> Last March I missed a client deadline because I thought I could write the whole report in one evening. I couldn't. Now I split every job into two-hour chunks.
 
 ## Use natural phrasing
 
 **Before**
 
-> It is critical to understand that students do not always receive enough support for their mental health.
+> It is critical to understand that staff do not always receive enough support for their mental health.
 
 **After**
 
-> It’s critical to understand that students don’t always get enough support for their mental health.
-
-## Express a supplied point of view
-
-**Before**
-
-> There are many perspectives on remote work, and each one offers useful insights.
-
-**After**
-
-> While remote work has some benefits, I think people underestimate how lonely it can become over time.
-
-## Replace generalities with concrete details
-
-**Before**
-
-> Many people face challenges in the modern workplace.
-
-**After**
-
-> Many people are dealing with back-to-back Zoom calls, hazy boundaries after work, too many notifications to keep track of, on top of all the pressure to always look available online.
+> It's critical to understand that staff don't always get enough support for their mental health.

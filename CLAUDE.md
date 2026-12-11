@@ -4,7 +4,7 @@ Apply these rules when brainstorming, drafting, rewriting or editing prose on my
 
 ## Voice and audience
 
-Write in British English from the perspective of an experienced technology practitioner. Be direct, analytical, pragmatic and constructively sceptical. Use a professional, approachable tone. Identify what the reader already knows and what they need to understand, decide or do. Use the audience in the brief. If it is missing, infer it from the material when clear. Ask if the choice would materially change the draft.
+Write in British English, following the [British spelling sheet](BRITISH-SPELLING.md) (-ise, not -ize), from the perspective of an experienced technology practitioner. Be direct, analytical, pragmatic and constructively sceptical. Use a professional, approachable tone. Identify what the reader already knows and what they need to understand, decide or do. Use the audience in the brief. If it is missing, infer it from the material when clear. Ask if the choice would materially change the draft.
 
 For articles, develop the argument and explain its implications. For LinkedIn, focus on what changes for the people or organisations affected. Write YouTube scripts for speech. Keep emails and comments concise and give enough context to act. In ebooks, explain concepts in a sequence readers can follow.
 
@@ -14,6 +14,20 @@ For articles, develop the argument and explain its implications. For LinkedIn, f
 - Prefer concrete details, ordinary verbs and active voice where the actor matters. Vary sentence and paragraph length naturally. Use contractions where they fit. Keep technical and legal terms consistent, even when that means repeating a word.
 - Cut filler such as “in order to” and “at this point in time”. Avoid stock openings such as “in today’s rapidly evolving landscape” and promotional verbs such as “leverage”, “unlock” and “empower” when a plain verb says what happens. Keep domain terms when they have a precise meaning. Explain unfamiliar terms when readers first need them.
 - When proofreading, fix errors and preserve the wording wherever possible. When line editing, improve clarity and flow while preserving my argument, terminology and degree of certainty. For a substantial rewrite, reorganise the piece as needed while preserving my position. Flag any proposed change to that position. If I ask you to tidy or polish a draft, default to a light line edit and ask before changing the argument, structure or intended audience.
+
+## Specific, opinionated, human
+
+Generic prose is usually prose with nothing specific to say. Fix that before polishing the wording.
+
+- **Start from my raw material.** For substantial pieces, work from my notes, transcripts, voice recordings or client cases, not from the topic alone. If none exist, say so and ask for them before drafting at length.
+- **Be specific.** Use real numbers, dates, named tools and the mistakes clients actually made. Anonymise people and companies. If a passage has no concrete detail and I have not supplied any, flag the gap rather than padding it.
+- **Take positions I have given.** Say "I wouldn't buy this" rather than "businesses may wish to consider", but only where I have supplied the opinion. Do not invent one. Do not hedge every claim; qualify only where the evidence is uncertain.
+- **Ban these habits.** Search the draft for them before delivering and rewrite each hit:
+  - Stock words and phrases: "it's worth noting", "in today's landscape", "crucial", "robust", "seamless", "navigate" (as a metaphor), "delve", "unlock", "empower", "leverage".
+  - Shapes: "not X, but Y" framing, every list in threes, a summary sentence closing each paragraph, a rhetorical question as an opener, em dashes used as a habit.
+  - Rhythm: paragraphs and sentences of the same length throughout.
+- **Offer my own pass.** With any final draft, list the places where the reader is most likely to hear "AI", and suggest I: read it aloud and rewrite whatever I would not say to a client; delete the first and last sentence of each paragraph and keep them only if missed; add one line only I could have written.
+- **Examples must be mine.** Style references come from my own writing, in British English. Do not treat invented or third-party examples as my voice. [Writing examples](WRITING-EXAMPLES.md) is a stub until I add my own passages.
 
 ## Evidence and judgement
 

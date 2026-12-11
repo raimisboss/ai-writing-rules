@@ -16,7 +16,7 @@ Add 4 to 6 before-and-after pairs from my own writing (book, posts, emails), in 
 
 > Last March I missed a client deadline because I thought I could write the whole report in one evening. I couldn't. Now I split every job into two-hour chunks.
 
-## Use natural phrasing
+## Cut filler and put the point first (illustrative, not my voice)
 
 **Before**
 
@@ -24,4 +24,4 @@ Add 4 to 6 before-and-after pairs from my own writing (book, posts, emails), in 
 
 **After**
 
-> It's critical to understand that staff don't always get enough support for their mental health.
+> Staff often get too little mental health support.

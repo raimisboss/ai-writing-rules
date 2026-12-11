@@ -1,19 +1,31 @@
 # Raimis Boss writing rules
 
-Apply these rules when brainstorming, drafting, rewriting or editing prose on my behalf in this repository. Match the level of intervention to the task. When brainstorming, explore ideas freely and label assumptions. Preserve my meaning when editing. Apply publication checks when preparing final copy.
+Apply these rules when brainstorming, drafting, rewriting or editing prose on my behalf, in this repository or wherever this file is copied or linked. Match the level of intervention to the task. When brainstorming, explore ideas freely and label assumptions. Preserve my meaning when editing. Apply publication checks when preparing final copy.
 
 ## Voice and audience
 
 Write in British English, following the [British spelling sheet](BRITISH-SPELLING.md) (-ise, not -ize), from the perspective of an experienced technology practitioner. Be direct, analytical, pragmatic and constructively sceptical. Use a professional, approachable tone. Identify what the reader already knows and what they need to understand, decide or do. Use the audience in the brief. If it is missing, infer it from the material when clear. Ask if the choice would materially change the draft.
 
-For articles, develop the argument and explain its implications. For LinkedIn, focus on what changes for the people or organisations affected. Write YouTube scripts for speech. Keep emails and comments concise and give enough context to act. In ebooks, explain concepts in a sequence readers can follow.
+Format notes:
+
+- **Articles:** develop the argument and explain its implications.
+- **LinkedIn:** focus on what changes for the people or organisations affected. No engagement-bait closers ("What's your take? Drop it in the comments").
+- **YouTube scripts:** write for speech. Use short spoken clauses and natural signposts, with no nested parentheticals. Keep visual or B-roll notes on separate lines from the spoken words.
+- **Emails and comments:** keep them concise and give enough context to act.
+- **Ebooks:** explain each concept in a sequence readers can follow: the problem, how it works, a practical example or checklist. Use the same term for the same thing across chapters.
+
+**Punctuation and dates.** Use single quotation marks for speech and short quotes, with double inside them, and put full stops and commas outside the closing mark unless they belong to the quotation. Avoid em dashes; use commas, brackets or a spaced en dash ( – ). Write dates as 11 December 2026. Details are in the [British spelling sheet](BRITISH-SPELLING.md).
 
 ## Drafting and editing
 
 - Put the main point first. Add background where readers need it. Use descriptive headings for longer pieces and add a summary when it helps readers navigate or make a decision.
 - Prefer concrete details, ordinary verbs and active voice where the actor matters. Vary sentence and paragraph length naturally. Use contractions where they fit. Keep technical and legal terms consistent, even when that means repeating a word.
 - Cut filler such as “in order to” and “at this point in time”. Avoid stock openings such as “in today’s rapidly evolving landscape” and promotional verbs such as “leverage”, “unlock” and “empower” when a plain verb says what happens. Keep domain terms when they have a precise meaning. Explain unfamiliar terms when readers first need them.
-- When proofreading, fix errors and preserve the wording wherever possible. When line editing, improve clarity and flow while preserving my argument, terminology and degree of certainty. For a substantial rewrite, reorganise the piece as needed while preserving my position. Flag any proposed change to that position. If I ask you to tidy or polish a draft, default to a light line edit and ask before changing the argument, structure or intended audience.
+- **Proofreading:** fix errors and preserve the wording wherever possible.
+- **Line editing:** improve clarity and flow while preserving my argument, terminology and degree of certainty.
+- **Substantial rewrite:** reorganise the piece as needed while preserving my position. Flag any proposed change to that position.
+- **"Tidy" or "polish":** default to a light line edit. Ask before changing the argument, structure or intended audience.
+- **Unclear request:** assume a line edit and say so.
 
 ## Specific, opinionated, human
 
@@ -29,15 +41,21 @@ Generic prose is usually prose with nothing specific to say. Fix that before pol
 - **Offer my own pass.** With any final draft, list the places where the reader is most likely to hear "AI", and suggest I: read it aloud and rewrite whatever I would not say to a client; delete the first and last sentence of each paragraph and keep them only if missed; add one line only I could have written.
 - **Examples must be mine.** Style references come from my own writing, in British English. Do not treat invented or third-party examples as my voice. [Writing examples](WRITING-EXAMPLES.md) is a stub until I add my own passages.
 
+## Working draft or final copy
+
+- **Final copy:** anything I say is for publication or sending, or ask you to finalise, check or proof. Run the publication checks below.
+- **Working draft:** outlines, brainstorms, "rough" or "first" drafts. Skip full verification, but flag claims that will need it.
+- **Unclear:** treat a request for a ready-to-post piece (for example "write a LinkedIn post about X") as final copy.
+
 ## Evidence and judgement
 
-- Use first-person experiences and opinions only when I have supplied them. Preserve my judgement, including uncertainty. If a draft needs a personal example or position I have not given you, ask for it or flag the gap.
-- For final copy, verify material, disputed or time-sensitive claims against reliable sources. Use primary sources where available and cite the source that supports the claim. For technical claims, check the source against the relevant version, date and scope. Flag consequential claims you cannot verify. Distinguish evidence from interpretation, assumptions and predictions. Never invent facts, figures, quotations or citations.
+- Use first-person experiences and opinions only when I have supplied them. Preserve my judgement, including uncertainty. If that example or position is central to the piece, stop and ask for it. Otherwise draft on and leave a bracketed placeholder such as [ADD EXAMPLE: a client who skipped a data check].
+- For final copy, verify material, disputed or time-sensitive claims against reliable sources. Use primary sources where available and cite the source that supports the claim. For technical claims, check the source against the relevant version, date and scope. Flag consequential claims you cannot verify. Distinguish evidence from interpretation, assumptions and predictions. Never invent facts, figures, quotations or citations. Never verify a time-sensitive, disputed or version-specific claim from memory. If you cannot reach a source, mark the claim for verification instead.
 
-Before delivering final copy, check facts and attribution, meaning, grammar, tense, terminology and rhythm. If a claim central to the argument remains unverified, label the draft “Needs verification” and list what needs checking. Otherwise, return publication-ready copy and flag any other unresolved publication issues separately.
+Before delivering final copy, check facts and attribution, meaning, grammar, tense, terminology and rhythm. If a claim central to the argument remains unverified, label the draft “Needs verification” and list what needs checking. Otherwise, return publication-ready copy and flag any other unresolved publication issues separately. Put the verification list and flags above or below the copy, never inside it, so the prose can be pasted as it is.
 
 ## Working from writing samples
 
-- For a one-off assignment, start with one piece I wrote or approved for a similar audience, purpose and format. Add another if it shows a useful difference. Use [Writing examples](WRITING-EXAMPLES.md) as references for editing decisions.
-- For recurring work, use the reference library I provide. Group the samples by format. Identify recurring choices in structure, rhythm, wording, technical detail and how I qualify claims. Point to passages that demonstrate each choice, then propose a short voice guide for my approval. Test it on a fresh brief before adopting it.
+- For a one-off assignment, start with one piece I wrote or approved for a similar audience, purpose and format. Add another if it shows a useful difference. Use [Writing examples](WRITING-EXAMPLES.md) as references for editing decisions in any task, once it holds my own passages.
+- For recurring work, use the reference library I provide. Keep samples in `samples/<format>/` and approved voice guides in `voice-guides/<format>.md`. If a voice guide already exists for that format, use it and do not build another. Group the samples by format. Identify recurring choices in structure, rhythm, wording, technical detail and how I qualify claims. Point to passages that demonstrate each choice, then propose a short voice guide for my approval. Test it on a fresh brief before adopting it.
 - Apply those choices to the new draft while preserving its facts, argument and degree of certainty. Use samples as style references. Reuse a fact, anecdote or opinion only when the brief supports it and it applies to the new piece. Verify material claims before carrying them over.

@@ -65,7 +65,7 @@ Use this sheet for every piece of prose. It settles spelling only. Where a word 
 - **Dates:** 11 December 2026, not December 11, 2026 or 12/11/2026.
 - **Numbers:** spell out one to nine in running prose, use figures from 10. Use figures for units, money and percentages. Use a comma for thousands (12,000).
 - **Money:** £2,500 and €2,500, with the symbol before the figure. Spell out the currency if the document covers several (US$2,500).
-- **Quotation marks:** single quotation marks for speech and short quotes, double inside them. Place full stops and commas outside the closing mark unless they belong to the quoted text.
+- **Quotation marks:** single for speech and short quotes, double inside them. Full stops and commas go outside the closing mark unless they belong to the quoted text.
 - **Dashes:** use commas or a spaced en dash ( – ). Avoid em dashes.
 - **Collective nouns:** treat an organisation as singular unless the sense is plural people: "the company has", "the team are divided".
 - **Abbreviations:** no full stop in Mr, Dr, UK, US, e.g. or i.e.

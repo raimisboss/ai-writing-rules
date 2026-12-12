@@ -1,0 +1,10 @@
+# Never commit private client cases, transcripts or local voice banks
+private/cases-and-stances.md
+private/*.local.md
+private/audio/
+private/transcripts/
+
+# OS & Python artefacts
+.DS_Store
+__pycache__/
+*.pyc

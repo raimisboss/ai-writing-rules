@@ -162,6 +162,152 @@ US_EXACT_WORDS = {
     "vacation": "holiday (UK idiom)",
 }
 
+# Objective UK spelling errors in non-quoted US prose (--lang en-us)
+UK_EXACT_WORDS = {
+    "acknowledgement": "acknowledgment",
+    "acknowledgements": "acknowledgments",
+    "afterwards": "afterward",
+    "ageing": "aging",
+    "aluminium": "aluminum",
+    "anaesthetic": "anesthetic",
+    "anaesthetics": "anesthetics",
+    "analyse": "analyze",
+    "analysed": "analyzed",
+    "analyses": "analyzes",
+    "analysing": "analyzing",
+    "anonymise": "anonymize",
+    "anonymised": "anonymized",
+    "anonymising": "anonymizing",
+    "artefact": "artifact",
+    "artefacts": "artifacts",
+    "authorise": "authorize",
+    "authorised": "authorized",
+    "authorising": "authorizing",
+    "behaviour": "behavior",
+    "behavioural": "behavioral",
+    "behaviours": "behaviors",
+    "cancelled": "canceled",
+    "cancelling": "canceling",
+    "catalogue": "catalog",
+    "catalogues": "catalogs",
+    "categorise": "categorize",
+    "categorised": "categorized",
+    "categorising": "categorizing",
+    "centre": "center",
+    "centred": "centered",
+    "centres": "centers",
+    "colour": "color",
+    "coloured": "colored",
+    "colouring": "coloring",
+    "colours": "colors",
+    "cosy": "cozy",
+    "customise": "customize",
+    "customised": "customized",
+    "customising": "customizing",
+    "defence": "defense",
+    "defences": "defenses",
+    "dialogue": "dialog",
+    "enrol": "enroll",
+    "enrolment": "enrollment",
+    "favour": "favor",
+    "favoured": "favored",
+    "favourite": "favorite",
+    "favourites": "favorites",
+    "favours": "favors",
+    "fibre": "fiber",
+    "fibres": "fibers",
+    "fuelled": "fueled",
+    "fuelling": "fueling",
+    "fulfil": "fulfill",
+    "fulfilment": "fulfillment",
+    "grey": "gray",
+    "greys": "grays",
+    "honour": "honor",
+    "honoured": "honored",
+    "honours": "honors",
+    "instalment": "installment",
+    "instalments": "installments",
+    "judgement": "judgment",
+    "labelled": "labeled",
+    "labelling": "labeling",
+    "labour": "labor",
+    "laboured": "labored",
+    "labours": "labors",
+    "licence": "license",
+    "licences": "licenses",
+    "litre": "liter",
+    "litres": "liters",
+    "manoeuvre": "maneuver",
+    "manoeuvres": "maneuvers",
+    "maths": "math",
+    "maximise": "maximize",
+    "maximised": "maximized",
+    "maximising": "maximizing",
+    "minimise": "minimize",
+    "minimised": "minimized",
+    "minimising": "minimizing",
+    "modelled": "modeled",
+    "modelling": "modeling",
+    "mould": "mold",
+    "moult": "molt",
+    "neighbour": "neighbor",
+    "neighbourhood": "neighborhood",
+    "neighbours": "neighbors",
+    "oestrogen": "estrogen",
+    "offence": "offense",
+    "offences": "offenses",
+    "organise": "organize",
+    "organised": "organized",
+    "organises": "organizes",
+    "organising": "organizing",
+    "organisation": "organization",
+    "organisations": "organizations",
+    "paediatric": "pediatric",
+    "paralyse": "paralyze",
+    "paralysed": "paralyzed",
+    "paralysing": "paralyzing",
+    "plough": "plow",
+    "practise": "practice",
+    "practised": "practiced",
+    "practising": "practicing",
+    "pretence": "pretense",
+    "prioritise": "prioritize",
+    "prioritised": "prioritized",
+    "prioritising": "prioritizing",
+    "programme": "program",
+    "programmes": "programs",
+    "realise": "realize",
+    "realised": "realized",
+    "realising": "realizing",
+    "recognise": "recognize",
+    "recognised": "recognized",
+    "recognising": "recognizing",
+    "rumour": "rumor",
+    "rumours": "rumors",
+    "sceptic": "skeptic",
+    "sceptical": "skeptical",
+    "scepticism": "skepticism",
+    "sceptics": "skeptics",
+    "signalled": "signaled",
+    "signalling": "signaling",
+    "smoulder": "smolder",
+    "smouldering": "smoldering",
+    "speciality": "specialty",
+    "standardise": "standardize",
+    "standardised": "standardized",
+    "standardising": "standardizing",
+    "summarise": "summarize",
+    "summarised": "summarized",
+    "summarising": "summarizing",
+    "theatre": "theater",
+    "theatres": "theaters",
+    "towards": "toward",
+    "travelled": "traveled",
+    "travelling": "traveling",
+    "tyre": "tire",
+    "tyres": "tires",
+}
+
 # Context-dependent words: suggestions for editorial judgement (never hard failures)
 CONTEXT_WORDS = {
     "dialog": "use 'dialogue' unless referring to a UI 'dialog box'",
@@ -178,15 +324,9 @@ CONTEXT_WORDS = {
     "utilising": "prefer plain English 'using' unless context requires it",
 }
 
-# Objective mechanical errors vs editorial suggestions (English)
-PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
-    # Objective mechanical / house-style errors
+# Shared English editorial & mechanical patterns
+PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"—"), "error", "em dash found (use comma, brackets or spaced en dash ' – ')"),
-    (re.compile(r"\b(?:e\.g\.|i\.e\.|Mr\.|Dr\.|U\.K\.|U\.S\.)", re.I), "error", "full stop in abbreviation (drop dots, or write 'for example'/'that is')"),
-    (re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b"), "error", "US date format (use '11 December 2026')"),
-    # Editorial judgement suggestions (never fail default run)
-    (re.compile(r"\bcell phones?\b", re.I), "review", "US idiom 'cell phone' – prefer British 'mobile'"),
-    (re.compile(r"\bfiscal year\b", re.I), "review", "US idiom 'fiscal year' – use 'financial year' in UK contexts"),
     (re.compile(r"\bin order to\b", re.I), "review", "filler phrase 'in order to' (usually 'to')"),
     (re.compile(r"\bat this point in time\b", re.I), "review", "filler phrase 'at this point in time' (usually 'now')"),
     (re.compile(r"\bit(?:'s| is) worth noting\b", re.I), "review", "throat-clearing 'it's worth noting'"),
@@ -202,7 +342,7 @@ PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
     ),
     (re.compile(r"\bnavigate\b", re.I), "review", "check 'navigate' – avoid metaphorical use"),
     (re.compile(r"^\s*(?:Furthermore|Additionally|Moreover|Ultimately),", re.I), "review", "mechanical transition opener"),
-    (re.compile(r"\b(?:experts say|experts argue|studies show|many organisations find|critics argue)\b", re.I), "review", "vague authority – name the source or state the claim directly"),
+    (re.compile(r"\b(?:experts say|experts argue|studies show|many organisations find|many organizations find|critics argue)\b", re.I), "review", "vague authority – name the source or state the claim directly"),
     (re.compile(r"\bnot\s+[^.,;:\n]{2,40},\s+but\b", re.I), "review", "possible 'not X, but Y' AI framing"),
     (re.compile(r",\s+(?:highlighting|underscoring|showcasing|demonstrating|emphasising|emphasizing|signalling|signaling|reflecting)\b", re.I), "review", "possible trailing '-ing' commentary tail"),
     (
@@ -220,6 +360,22 @@ PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
         "review",
         "hidden verb (nominalisation) – consider a direct active verb",
     ),
+]
+
+# Objective mechanical errors vs editorial suggestions (British English)
+PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
+    (re.compile(r"\b(?:e\.g\.|i\.e\.|Mr\.|Dr\.|U\.K\.|U\.S\.)", re.I), "error", "full stop in abbreviation (drop dots, or write 'for example'/'that is')"),
+    (re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b"), "error", "US date format (use '11 December 2026')"),
+    (re.compile(r"\bcell phones?\b", re.I), "review", "US idiom 'cell phone' – prefer British 'mobile'"),
+    (re.compile(r"\bfiscal year\b", re.I), "review", "US idiom 'fiscal year' – use 'financial year' in UK contexts"),
+    *PATTERNS_EN_SHARED,
+]
+
+# Objective mechanical errors vs editorial suggestions (US English)
+PATTERNS_EN_US: list[tuple[re.Pattern[str], str, str]] = [
+    (re.compile(r"\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b"), "error", "UK date format (use 'December 11, 2026')"),
+    (re.compile(r"\butiliz(?:e|ed|ing)\b", re.I), "review", "prefer plain English 'use' unless context requires it"),
+    *PATTERNS_EN_SHARED,
 ]
 
 # Objective mechanical errors vs editorial suggestions (Lithuanian)
@@ -416,7 +572,7 @@ def check_text(
         line = strip_non_prose(raw_line)
         quoted_spans = (
             find_spans(line, (INLINE_DOUBLE_QUOTE_RE, INLINE_SINGLE_QUOTE_RE, INLINE_LT_QUOTE_RE))
-            if lang == "en"
+            if lang in ("en", "en-us")
             else find_spans(line, (INLINE_LT_QUOTE_RE,))
         )
         proper_spans = find_spans(line, (PROPER_NAME_SPANS_RE,))
@@ -442,6 +598,17 @@ def check_text(
                     record("review", in_q, idx, f"'{word}' – {CONTEXT_WORDS[low]}")
 
             patterns = PATTERNS_EN
+        elif lang == "en-us":
+            for m in WORD_RE.finditer(line):
+                word = m.group(1)
+                low = word.lower()
+                if inside_spans(m.start(), m.end(), proper_spans):
+                    continue
+                in_q = is_blockquote or inside_spans(m.start(), m.end(), quoted_spans)
+                if low in UK_EXACT_WORDS:
+                    record("error", in_q, idx, f"'{word}' -> {UK_EXACT_WORDS[low]}")
+
+            patterns = PATTERNS_EN_US
         else:
             patterns = PATTERNS_LT
             if len(LT_POSSESSIVE_RE.findall(line)) >= 2:
@@ -549,14 +716,27 @@ def run_self_test() -> int:
     assert not errs_ctx, f"Context-dependent EN terms must not hard-fail: {errs_ctx}"
     assert len(revs_ctx) == 2 and all("[review]" in r for r in revs_ctx), f"Expected 2 editorial reviews, got {revs_ctx}"
 
-    print("SELF-TEST OK: all 11 checks passed (EN double-quotes + proper names + LT VLKK + pacing).")
+    # 10. Clean US prose (--lang en-us) passes; UK spellings & UK dates fail as [error]
+    clean_us = (
+        "On December 12, 2026, the organization analyzed its retention policy and updated Help Center links. "
+        "Staff can compromise security when they utilize unapproved tools, so the team set clear rules.\n"
+    )
+    errs_us, revs_us, _ = check_text(clean_us, "clean-us.md", lang="en-us")
+    assert not errs_us, f"Expected zero errors on clean US prose, got {errs_us}"
+    assert len(revs_us) == 1 and "[review]" in revs_us[0], f"Expected 1 review for 'utilize', got {revs_us}"
+
+    dirty_us = "On 12 December 2026, the organisation analysed the colour of its defence programme.\n"
+    errs_us2, _, _ = check_text(dirty_us, "dirty-us.md", lang="en-us")
+    assert len(errs_us2) >= 6, f"Expected >=6 objective US errors on UK text, got {len(errs_us2)}: {errs_us2}"
+
+    print("SELF-TEST OK: all 13 checks passed (EN UK + EN US + LT VLKK + pacing).")
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check prose against Raimis Boss English (UK) and Lithuanian (VLKK) rules.")
+    parser = argparse.ArgumentParser(description="Check prose against Raimis Boss English (UK/US) and Lithuanian (VLKK) rules.")
     parser.add_argument("files", nargs="*", help="Markdown or text files to check, or '-' for stdin")
-    parser.add_argument("--lang", choices=["en", "lt"], default="en", help="Language ruleset: 'en' (default) or 'lt'")
+    parser.add_argument("--lang", choices=["en", "en-us", "lt"], default="en", help="Language ruleset: 'en' (UK default), 'en-us' (US), or 'lt'")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on review hints as well as errors")
     parser.add_argument("--stats", action="store_true", help="Print word count, 130 WPM spoken duration and rhythm hints")
     parser.add_argument("--script", action="store_true", help="Enable YouTube/avatar script pacing checks (<= 20-word sentences + first-15s preview)")

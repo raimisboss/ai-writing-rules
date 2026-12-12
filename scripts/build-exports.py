@@ -11,10 +11,12 @@ Generated targets (do not edit directly):
     - CLAUDE.md                                (Claude Code / Claude repo read)
     - GEMINI.md                                (Gemini CLI)
     - AGENTS.md                                (Antigravity, Codex, Cursor, cross-agent tools)
-    - dist/all-in-one.md                       (Bilingual EN+LT upload for Claude, ChatGPT, Gemini Gems)
+    - dist/all-in-one.md                       (Bilingual UK+LT upload for Claude, ChatGPT, Gemini Gems)
     - dist/all-in-one-lt.md                    (Lithuanian-focused upload for LT Claude/ChatGPT/Gemini projects)
-    - dist/chatgpt-custom-instructions.txt     (<= 1,500 chars English for ChatGPT Custom Instructions)
+    - dist/all-in-one-us.md                    (Opt-in US English upload for US teams/projects)
+    - dist/chatgpt-custom-instructions.txt     (<= 1,500 chars UK English for ChatGPT Custom Instructions)
     - dist/chatgpt-custom-instructions-lt.txt  (<= 1,500 chars Lithuanian for ChatGPT Custom Instructions)
+    - dist/chatgpt-custom-instructions-us.txt  (<= 1,500 chars US English for ChatGPT Custom Instructions)
     - dist/global-preferences.txt              (Short EN+LT snippet for Claude Preferences / Gemini Saved Info)
     - dist/antigravity-rule-en.md              (Antigravity conditional rule for English, asserted < 24 KB)
     - dist/antigravity-rule-lt.md              (Antigravity conditional rule for Lithuanian, asserted < 24 KB)
@@ -35,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "RULES.md"
 BRITISH_STYLE_PATH = ROOT / "BRITISH-STYLE.md"
+US_STYLE_PATH = ROOT / "US-STYLE.md"
 LITHUANIAN_STYLE_PATH = ROOT / "LITHUANIAN-STYLE.md"
 FORMAT_PATHS = [
     ROOT / "formats" / "ebook.md",
@@ -74,6 +77,21 @@ Style & editing:
 - Sentence-case headings; double quotes ("...", single inside), punctuation outside; no em dashes (use commas/brackets/–); 11 December 2026; 09:30/9.30am; no dots in Mr/Dr/UK/US/eg/ie.
 - Review flagged words in context (keep "financial leverage"). Match edit depth; clean copy (audit on request). Keep opinions attributed; never invent facts, stories or steps; placeholders in drafts only."""
 
+CHATGPT_CUSTOM_INSTRUCTIONS_US = """Project rules beat these rules. Priorities: 1) preserve meaning and accuracy (flag evidence conflicts); 2) serve what readers must understand, decide, or do; 3) apply house style where it helps precision.
+
+US English (-ize/-yze) and idiom (use not utilize, vacation, cell phone, attorney/lawyer, fiscal year). Keep exact UI labels, commands, and proper names.
+Voice: tech practitioner; direct, analytical, pragmatic, constructively skeptical.
+
+Logic & evidence:
+- Fit structure to the piece – never force one template. Main point first; use chronology or counterarguments only when useful; let worked examples stand alone.
+- Explain incentives, constraints, bottlenecks, causal mechanisms, and process vs outcome.
+- Check numbers (baseline, denominator, timeframe; 2% -> 1% is 1 percentage point / 50% relative; throughput != quality). Trace shared sources; separate vendor claims, docs, and tests.
+
+Style & editing:
+- Paragraphs by default; active verbs; allow accurate system subjects ("The server rejected the request."). Old-before-new flow; accessible links/headings/tables/charts.
+- Sentence-case headings; double quotes ("...", single inside); no em dashes (use commas/brackets/–); December 12, 2026; 9:30 AM or 09:30; $2,500.
+- Review flagged words in context (keep "financial leverage"). Match edit depth; clean copy (audit on request). Keep opinions attributed; never invent facts, stories, or steps; placeholders in drafts only."""
+
 CHATGPT_CUSTOM_INSTRUCTIONS_LT = """Projekto taisyklės turi pirmenybę prieš šias. Prioritetai: 1) saugok prasmę ir faktų tikslumą (jei šaltiniai prieštarauja pozicijai – įspėk); 2) tarnauk tam, ką skaitytojui reikia suprasti, nuspręsti ar padaryti; 3) taikyk stilių ten, kur jis didina aiškumą.
 
 Kalba: VLKK skyryba ir praktinė IT lietuvių kalba (DI, BDAR, duomenų apsauga; API/SaaS/Cloud, komandos ir sąsajos etiketės originalios). Kreipinys: viešai „jūs“, laiškuose „Jūs“.
@@ -102,6 +120,15 @@ def make_standalone_rules(rules_text: str, language: str = "both") -> str:
         text = text.replace(
             " Lithuanian: `„...“`, `2026 m. gruodžio 11 d.`, polite `jūs`/`Jūs`, space before `%`/`€`.",
             "",
+        )
+    elif language == "en-us":
+        text = text.replace(
+            "Write in the language of the brief – British English ([British style sheet](BRITISH-STYLE.md): `-ise`, British idiom, double quotes) or Lithuanian ([Lithuanian style sheet](LITHUANIAN-STYLE.md): VLKK typography, polite `jūs`/`Jūs`, practical IT Lithuanian) –",
+            "Write in US English (detailed in the US English style section below: `-ize`, US idiom, double quotes)",
+        )
+        text = text.replace(
+            " English: double quotes (`\"...\"`), punctuation outside, no Oxford comma unless unclear, dates `11 December 2026`. Lithuanian: `„...“`, `2026 m. gruodžio 11 d.`, polite `jūs`/`Jūs`, space before `%`/`€`.",
+            " US English: double quotes (`\"...\"`), Oxford comma for clarity, dates `December 12, 2026`.",
         )
     elif language == "lt":
         text = text.replace(
@@ -170,6 +197,10 @@ def make_standalone_style(style_text: str) -> str:
         "- If `scripts/check-prose.py` is available in the current repository, run `python3 scripts/check-prose.py <file>` before delivering final copy.",
     )
     text = text.replace(
+        "- In a shell environment, run `python3 scripts/check-prose.py --lang en-us <file>` before delivering final copy.",
+        "- If `scripts/check-prose.py` is available in the current repository, run `python3 scripts/check-prose.py --lang en-us <file>` before delivering final copy.",
+    )
+    text = text.replace(
         "- Run `python3 scripts/check-prose.py --lang lt --stats <file>` (or `--script` for YouTube and HeyGen scripts at 130 words per minute) and assess any editorial review hints in context.",
         "- If `scripts/check-prose.py` is available in the current repository, run `python3 scripts/check-prose.py --lang lt --stats <file>` (or `--script` for YouTube and HeyGen scripts at 130 words per minute) and assess any editorial review hints in context.",
     )
@@ -179,10 +210,12 @@ def make_standalone_style(style_text: str) -> str:
 def build_all_targets() -> dict[Path, str]:
     rules = RULES_PATH.read_text(encoding="utf-8").strip()
     british_style = BRITISH_STYLE_PATH.read_text(encoding="utf-8").strip()
+    us_style = US_STYLE_PATH.read_text(encoding="utf-8").strip()
     lithuanian_style = LITHUANIAN_STYLE_PATH.read_text(encoding="utf-8").strip()
 
     standalone_formats = make_standalone_formats()
     standalone_british = make_standalone_style(british_style)
+    standalone_us = make_standalone_style(us_style)
     standalone_lithuanian = make_standalone_style(lithuanian_style)
 
     claude_md = (
@@ -231,6 +264,16 @@ def build_all_targets() -> dict[Path, str]:
         + "\n"
     )
 
+    all_in_one_us = (
+        AUTO_HEADER
+        + make_standalone_rules(rules, language="en-us")
+        + "\n\n---\n\n"
+        + standalone_formats
+        + "\n\n---\n\n"
+        + standalone_us
+        + "\n"
+    )
+
     antigravity_en = (
         ANTIGRAVITY_FRONTMATTER_EN
         + AUTO_HEADER
@@ -272,14 +315,22 @@ def build_all_targets() -> dict[Path, str]:
             f"Lithuanian ChatGPT Custom Instructions exceeded 1500 chars ({len(chatgpt_lt)} chars)"
         )
 
+    chatgpt_us = CHATGPT_CUSTOM_INSTRUCTIONS_US.strip() + "\n"
+    if len(chatgpt_us) > 1500:
+        raise ValueError(
+            f"US English ChatGPT Custom Instructions exceeded 1500 chars ({len(chatgpt_us)} chars)"
+        )
+
     return {
         ROOT / "CLAUDE.md": claude_md,
         ROOT / "GEMINI.md": gemini_md,
         ROOT / "AGENTS.md": agents_md,
         ROOT / "dist" / "all-in-one.md": all_in_one,
         ROOT / "dist" / "all-in-one-lt.md": all_in_one_lt,
+        ROOT / "dist" / "all-in-one-us.md": all_in_one_us,
         ROOT / "dist" / "chatgpt-custom-instructions.txt": chatgpt_en,
         ROOT / "dist" / "chatgpt-custom-instructions-lt.txt": chatgpt_lt,
+        ROOT / "dist" / "chatgpt-custom-instructions-us.txt": chatgpt_us,
         ROOT / "dist" / "global-preferences.txt": GLOBAL_PREFERENCES.strip() + "\n",
         ROOT / "dist" / "antigravity-rule-en.md": antigravity_en,
         ROOT / "dist" / "antigravity-rule-lt.md": antigravity_lt,

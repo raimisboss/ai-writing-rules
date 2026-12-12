@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -740,6 +741,7 @@ def main() -> int:
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on review hints as well as errors")
     parser.add_argument("--stats", action="store_true", help="Print word count, 130 WPM spoken duration and rhythm hints")
     parser.add_argument("--script", action="store_true", help="Enable YouTube/avatar script pacing checks (<= 20-word sentences + first-15s preview)")
+    parser.add_argument("--json", action="store_true", help="Print machine-readable JSON output for CI and AI agents")
     parser.add_argument("--self-test", action="store_true", help="Run built-in verification tests")
     args = parser.parse_args()
 
@@ -751,6 +753,7 @@ def main() -> int:
 
     all_errors: list[str] = []
     all_reviews: list[str] = []
+    all_stats: list[dict[str, object]] = []
 
     for target in args.files:
         if target == "-":
@@ -773,8 +776,10 @@ def main() -> int:
         )
         all_errors.extend(errs)
         all_reviews.extend(revs)
-
         if args.stats or args.script:
+            all_stats.append({"file": name, **stats})
+
+        if not args.json and (args.stats or args.script):
             dur = format_duration(int(stats["spoken_seconds"]))
             print(
                 f"Stats ({name}): {stats['words']} words | {stats['sentences']} sentences | "
@@ -783,6 +788,23 @@ def main() -> int:
             )
             if args.script and stats["first_15s_preview"]:
                 print(f"First ~15s hook ({name}): {stats['first_15s_preview']}")
+
+    if args.json:
+        payload: dict[str, object] = {
+            "lang": args.lang,
+            "strict": args.strict,
+            "ok": not all_errors and not (args.strict and all_reviews),
+            "error_count": len(all_errors),
+            "review_count": len(all_reviews),
+            "errors": all_errors,
+            "reviews": all_reviews,
+        }
+        if all_stats:
+            payload["stats"] = all_stats
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        if all_errors or (args.strict and all_reviews):
+            return 1
+        return 0
 
     for item in all_errors:
         print(item)

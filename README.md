@@ -90,4 +90,4 @@ python3 scripts/check-prose.py --self-test
 
 ## Licence
 
-Code (`scripts/`, `.github/`) uses the MIT licence. The writing rules, style sheets, format modules, platform exports, documentation and examples use CC BY 4.0. See the repository's `LICENSE` file for full terms.
+Code (`scripts/`, `.github/`) is licensed under the MIT License (see [LICENSE](LICENSE)). The writing rules, style sheets, format modules, platform exports, documentation and examples are licensed under CC BY 4.0 (see [LICENSE-DOCS.md](LICENSE-DOCS.md)).

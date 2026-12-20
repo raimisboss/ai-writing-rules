@@ -240,6 +240,11 @@ def build_all_targets() -> dict[Path, str]:
         + "- Rebuild and install split Antigravity rules: `python3 scripts/build-exports.py --install`\n"
         + "- Verify exports are in sync: `python3 scripts/build-exports.py --check`\n"
         + "- Lint prose drafts: `python3 scripts/check-prose.py <file>` (add `--lang lt` for Lithuanian, `--stats`, `--script`, optional `--strict`)\n"
+        + "\n## Changelog and releases\n\n"
+        + "- Every user-visible change (rules, style sheets, exports, checker) gets an entry under `## [Unreleased]` in `CHANGELOG.md` in the same pull request. Follow Keep a Changelog and Semantic Versioning.\n"
+        + "- A release moves the Unreleased entries under `## [x.y.z] - YYYY-MM-DD`, tags `vX.Y.Z` and publishes a GitHub release whose notes are that changelog section. Tags and releases need Raimis's approval.\n"
+        + "- The README holds the public facts: what the rules do, how to install them and the current version.\n"
+        + "- raimisboss.com reads this changelog, the releases and the README weekly and updates its product page itself. Do not edit the website from this repository.\n"
     )
 
     all_in_one = (

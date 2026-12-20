@@ -36,6 +36,7 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 - `scripts/check-prose.py` – deterministic English (`en` UK default, `--lang en-us` US) and Lithuanian (`--lang lt`) linter separating objective spelling/punctuation errors (exit `1`) from editorial review hints (exit `0`, or `1` with `--strict`), plus `--stats` / `--script` pacing at 130 WPM and `--self-test`. A passing run establishes only that implemented checks passed.
 - `tests/eval-prompts.md` – 13 evaluation briefs (EN + LT) covering voice, meaning protection, arithmetic, source tracing, continuity, procedures and clean copy across Gemini, Claude and ChatGPT (saved runs live in `tests/results/`)
 - `.github/workflows/check.yml` – GitHub Actions CI verifying export sync, checker self-tests and documentation linting on every push and pull request
+- `.claude/rules/repository.md` – generated; gives Claude Code this repository's maintenance and changelog rules, which `CLAUDE.md` leaves out because users copy it as a writing adapter
 - `.claude/skills/raimis-writing/SKILL.md` – optional on-demand Claude Code skill that loads `RULES.md` plus only the matching format and language files without cluttering coding turns
 
 ## Setup by platform

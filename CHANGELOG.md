@@ -12,4 +12,5 @@ No version has been tagged yet. The first tag (for example `v1.0.0`) will move t
 - `--json` output for `check-prose.py`, for CI and AI agents.
 
 ### Changed
+- Writing rules now cover elegant variation (repeat the precise term), accurate tense and aspect, authorship and AI-detector integrity, and more flagged words and shapes (merged from the older Writing Skill v2.0, 20 December 2026).
 - Code is under the standard MIT `LICENSE`; CC BY 4.0 terms for the documents moved to `LICENSE-DOCS.md`.

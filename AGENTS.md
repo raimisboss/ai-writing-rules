@@ -56,3 +56,10 @@ Put the main point first and cut paragraphs that merely announce or repeat a poi
 - Rebuild and install split Antigravity rules: `python3 scripts/build-exports.py --install`
 - Verify exports are in sync: `python3 scripts/build-exports.py --check`
 - Lint prose drafts: `python3 scripts/check-prose.py <file>` (add `--lang lt` for Lithuanian, `--stats`, `--script`, optional `--strict`)
+
+## Changelog and releases
+
+- Every user-visible change (rules, style sheets, exports, checker) gets an entry under `## [Unreleased]` in `CHANGELOG.md` in the same pull request. Follow Keep a Changelog and Semantic Versioning.
+- A release moves the Unreleased entries under `## [x.y.z] - YYYY-MM-DD`, tags `vX.Y.Z` and publishes a GitHub release whose notes are that changelog section. Tags and releases need Raimis's approval.
+- The README holds the public facts: what the rules do, how to install them and the current version.
+- raimisboss.com reads this changelog, the releases and the README weekly and updates its product page itself. Do not edit the website from this repository.

@@ -14,4 +14,5 @@ Load this module alongside [RULES.md](../RULES.md) when drafting or editing arti
 - Focus on what changes for the people or organisations affected.
 - Name sources cleanly without link clutter.
 - Keep the arc tight (claim, mechanism or evidence, consequence) and end on a concrete decision or next step – never an engagement-bait question ("What's your take? Drop it in the comments").
+- Cut stock openings ("thrilled to announce", "unpopular opinion"), staged failure-to-success stories and one-sentence-per-line layouts.
 - Generalise identifying client combinations (sector, headcount, date and distinctive incident) unless the brief explicitly clears them for publication.

@@ -314,11 +314,8 @@ CONTEXT_WORDS = {
     "dialog": "use 'dialogue' unless referring to a UI 'dialog box'",
     "judgment": "use 'judgement' unless referring to a court or tribunal ruling",
     "license": "noun in UK English is 'licence'; 'license' is verb only",
-    "practice": "verb in UK English is 'practise'; 'practice' is noun only",
-    "program": "use 'programme' unless referring to software or a named US programme",
     "tire": "wheel is 'tyre' in UK English (verb 'to tire' is fine)",
     "meter": "unit of length is 'metre' in UK English (measuring device 'meter' is fine)",
-    "table": "avoid ambiguous UK/US 'table' (use 'raise' or 'postpone')",
     "attorney": "use 'solicitor' or 'lawyer' outside US contexts",
     "utilise": "prefer plain English 'use' unless context requires it",
     "utilised": "prefer plain English 'used' unless context requires it",
@@ -336,8 +333,8 @@ PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
         re.compile(
             r"\b(crucial|robust|seamless|seamlessly|delv(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|"
             r"empower(?:s|ed|ing)?|leverag(?:e|es|ed|ing)|tapestry|myriad|plethora|game-changer|synergy|"
-            r"pivotal|testament|underscor(?:e|es|ed|ing)|foster(?:s|ed|ing)?|transformative|"
-            r"double-edged sword)\b",
+            r"pivotal|testaments?|underscor(?:e|es|ed)|(?<!, )underscoring|foster(?:s|ed|ing)?|transformative|"
+            r"double-edged swords?)\b",
             re.I,
         ),
         "review",
@@ -361,9 +358,9 @@ PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
     ),
     (re.compile(r"\b(?:may|might|could|can) (?:potentially|possibly|perhaps)\b", re.I), "review", "stacked hedge – one is enough if the doubt is real"),
     (re.compile(r"\b(?:secret sauce|silver bullet|holy grail|growth engine)\b", re.I), "review", "decorative metaphor – say what happens"),
-    (re.compile(r"\b(?:data|files|documents|records) (?:lives?|sits?)\b", re.I), "review", "decorative metaphor – usually 'is stored'"),
-    (re.compile(r"\b(?:thrilled|excited|humbled|proud) to (?:announce|share)\b|\bunpopular opinion:|\b(?:agree|thoughts)\?\s*$", re.I), "review", "stock LinkedIn line – open or end on the specific point"),
-    (re.compile(r"\bI hope this helps\b|\bas an AI (?:language )?model\b|\b(?:contentReference|oaicite|turn\d+search\d+)", re.I), "review", "chatbot residue – delete it and check any claim beside it"),
+    (re.compile(r"\b(?:data|files|documents|records) (?:(?:lives?|sits?)(?=\s+(?:in|on|at|within|inside|across)\b)|(?:lives|sits)(?=\s*(?:[.,;:?!]|$)))", re.I), "review", "decorative metaphor – usually 'is stored'"),
+    (re.compile(r"\b(?:thrilled|excited|humbled|proud) to (?:announce|share)\b|\bunpopular opinion:|(?:^|[.!?]\s+)(?:agree|thoughts)\?\s*$", re.I), "review", "stock LinkedIn line – open or end on the specific point"),
+    (re.compile(r"\bI hope this helps\b|(?:^|[.!?]\s+)as an AI(?: language model| model| assistant)?,\s+I\b|\bcontentReference\[\S*|\boaicite\b|\bturn\d+search\d+\b", re.I), "review", "possible chatbot residue – if so, delete it and check any claim beside it"),
     (re.compile(r",\s+(?:highlighting|underscoring|showcasing|demonstrating|emphasising|emphasizing|signalling|signaling|reflecting)\b", re.I), "review", "possible trailing '-ing' commentary tail"),
     (
         re.compile(
@@ -387,6 +384,9 @@ PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\b(?:e\.g\.|i\.e\.|Mr\.|Dr\.|U\.K\.|U\.S\.)", re.I), "error", "full stop in abbreviation (drop dots, or write 'for example'/'that is')"),
     (re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b"), "error", "US date format (use '11 December 2026')"),
     (re.compile(r"\bcell phones?\b", re.I), "review", "US idiom 'cell phone' – prefer British 'mobile'"),
+    (re.compile(r"\b(?:to|will|should|could|may|might|must|would|we|they)\s+table\s+(?:the|an?|this|that|it|any)\b|\btabl(?:ed|ing)\b", re.I), "review", "'table' as a verb is ambiguous between UK and US English (use 'raise' or 'postpone')"),
+    (re.compile(r"\b(?:(?<!theory )to|will|should|could|can|may|might|must|would|we|you|they)\s+practice\s+\w", re.I), "review", "verb in UK English is 'practise'; 'practice' is noun only"),
+    (re.compile(r"\b(?:training|awareness|education|loyalty|mentoring|exchange|research|television|TV|radio)\s+programs?\b", re.I), "review", "use 'programme' unless referring to software or a named US programme"),
     (re.compile(r"\bfiscal year\b", re.I), "review", "US idiom 'fiscal year' – use 'financial year' in UK contexts"),
     *PATTERNS_EN_SHARED,
 ]
@@ -750,53 +750,86 @@ def run_self_test() -> int:
     assert len(errs_us2) >= 6, f"Expected >=6 objective US errors on UK text, got {len(errs_us2)}: {errs_us2}"
 
     # 11. Every flagged expression named in RULES.md is caught, including inflections and curly apostrophes
-    for sample in (
-        "This was a pivotal change.",
-        "The result is a testament to planning.",
-        "The outage underscores the risk.",
-        "Good rules foster trust.",
-        "They promised a transformative tool.",
-        "Automation is a double-edged sword.",
-        "I hope this helps.",
-        "It\u2019s worth noting that backups failed.",
-        "The tool empowers staff.",
-        "The team leveraged its contacts.",
-        "She delves into the logs.",
-        "It's not a tool. It's a teammate.",
-    ):
-        errs_r, revs_r, _ = check_text(sample + "\n", "rules.md", lang="en")
-        assert not errs_r and revs_r, f"Expected only review hints for {sample!r}, got {errs_r} {revs_r}"
-
     # 12. Staged set-ups, stacked hedges, decorative metaphors, LinkedIn stock lines and chatbot debris are reviewed
-    for sample in (
-        "Here's the thing: most people quit.",
-        "The hard truth is that restores need testing.",
-        "What nobody tells you is the cost.",
-        "The best part: it's free.",
-        "Let that sink in.",
-        "This may potentially reduce costs.",
-        "Consistency is the secret sauce.",
-        "Check where your customer data lives.",
-        "I'm thrilled to announce a new guide.",
-        "Unpopular opinion: passwords are fine.",
-        "Backups matter. Agree?",
-        "See the report contentReference[oaicite:0].",
-    ):
-        errs_s, revs_s, _ = check_text(sample + "\n", "staged.md", lang="en")
-        assert not errs_s and revs_s, f"Expected only review hints for {sample!r}, got {errs_s} {revs_s}"
+    # 13. 'table', 'practice' and 'program' are reviewed only where the wrong sense or spelling is likely
+    expected_hints = {
+        "flagged expression": (
+            "This was a pivotal change.",
+            "The result is a testament to planning.",
+            "The reports are testaments to planning.",
+            "The outage underscores the risk.",
+            "Good rules foster trust.",
+            "They promised a transformative tool.",
+            "Automation is a double-edged sword.",
+            "These tools are double-edged swords.",
+            "The tool empowers staff.",
+            "The team leveraged its contacts.",
+            "She delves into the logs.",
+        ),
+        "throat-clearing": ("It\u2019s worth noting that backups failed.",),
+        "It's not X. It's Y.": ("It's not a tool. It's a teammate.",),
+        "staged set-up": (
+            "Here's the thing: most people quit.",
+            "The hard truth is that restores need testing.",
+            "What nobody tells you is the cost.",
+            "The best part: it's free.",
+            "Let that sink in.",
+        ),
+        "stacked hedge": ("This may potentially reduce costs.",),
+        "decorative metaphor": (
+            "Consistency is the secret sauce.",
+            "Check where your customer data lives.",
+            "Client records live in the CRM.",
+        ),
+        "stock LinkedIn line": (
+            "I'm thrilled to announce a new guide.",
+            "Unpopular opinion: passwords are fine.",
+            "Backups matter. Agree?",
+            "Thoughts?",
+        ),
+        "chatbot residue": (
+            "I hope this helps.",
+            "As an AI language model, I cannot say.",
+            "See the report contentReference[oaicite:0].",
+            "The figure is 12% turn0search0.",
+        ),
+        "'table' as a verb": ("We will table the proposal.", "The board tabled the motion."),
+        "verb in UK English is 'practise'": ("Teams need to practice restores.", "You should practice monthly."),
+        "use 'programme'": ("Run a training program for staff.",),
+    }
+    for fragment, samples in expected_hints.items():
+        for sample in samples:
+            errs_h, revs_h, _ = check_text(sample + "\n", "hints.md", lang="en")
+            assert not errs_h and len(revs_h) == 1 and fragment in revs_h[0], (
+                f"Expected exactly one {fragment!r} hint for {sample!r}, got {errs_h} {revs_h}"
+            )
 
-    # 13. Plain sentences close to those patterns must stay clean
+    # 14. Plain sentences close to those patterns must stay clean (guards against false alarms)
     for sample in (
         "The change may reduce costs for some tenants.",
         "We do not agree with the auditor.",
+        "Do the checksums agree?",
+        "Did the team share its thoughts?",
         "The data is stored in Frankfurt.",
         "It's not available in the UK. It's sold in Ireland from May.",
         "She lives in Vilnius and works with customer data.",
+        "The client records live sessions.",
+        "The service exports data live to the dashboard.",
+        "We use it as an AI model for testing.",
+        "The contentReferenceId field is optional.",
+        "The table below lists each price.",
+        "Good practice is to test restores.",
+        "It is common to move from theory to practice.",
+        "The program crashed on start-up.",
     ):
         errs_c, revs_c, _ = check_text(sample + "\n", "near-miss.md", lang="en")
         assert not errs_c and not revs_c, f"Expected clean pass for {sample!r}, got {errs_c} {revs_c}"
 
-    print("SELF-TEST OK: all 16 checks passed (EN UK + EN US + LT VLKK + pacing).")
+    # One word must not produce two hints
+    _, revs_dup, _ = check_text("The failure exposed a fault, underscoring the risk.\n", "dup.md", lang="en")
+    assert len(revs_dup) == 1, f"Expected one hint for one word, got {revs_dup}"
+
+    print("SELF-TEST OK: all 14 check groups passed (EN UK + EN US + LT VLKK + pacing).")
     return 0
 
 

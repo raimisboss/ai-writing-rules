@@ -14,8 +14,9 @@ No version has been tagged yet. The first tag (for example `v1.0.0`) will move t
 - Checker hints for staged set-ups, "It's not X. It's Y.", stacked hedges, decorative metaphors, stock LinkedIn lines and chatbot residue (English only).
 
 ### Fixed
-- The checker now catches expressions that the rules already listed but it missed ("pivotal", "testament", "underscore", "foster", "transformative", "a double-edged sword", "I hope this helps"), their inflected forms and "it’s worth noting" with a curly apostrophe.
+- The checker now catches expressions that the rules already listed but it missed ("pivotal", "testament", "underscore", "foster", "transformative", "a double-edged sword", "I hope this helps"), their plurals and verb forms, and "it’s worth noting" with a curly apostrophe.
 
 ### Changed
+- The checker flags "table", "practice" and "program" only where the wrong sense or spelling is likely, instead of every use (27 December 2026).
 - Writing rules now cover elegant variation (repeat the precise term), accurate tense and aspect, authorship and AI-detector integrity, and more flagged words and shapes (merged from the older Writing Skill v2.0, 20 December 2026).
 - Code is under the standard MIT `LICENSE`; CC BY 4.0 terms for the documents moved to `LICENSE-DOCS.md`.

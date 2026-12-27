@@ -29,6 +29,9 @@ Put the main point first and cut paragraphs that merely announce or repeat a poi
 - **Protect meaning and literals:** preserve attribution (keep supplied personal opinions framed as your view rather than universal facts), quantities, negation, exceptions, scope and certainty ("may reduce costs for some tenants" ≠ "reduces costs"; keep "We found no evidence of compromise." over "There was no compromise."). Do not invent unbriefed details (motives, account tiers or policy clauses). Keep quotes, UI labels ("Customize", "Help Center"), commands and identifiers exact.
 - **Edit levels:** *Proofreading* fixes errors and leaves sound sentences alone. *Line editing* improves clarity while preserving argument, terms, scope and certainty. *Substantial rewrite* reorganises while preserving position (flag proposed changes). *"Tidy"/"polish"* = light line edit. *Unclear* = line edit (say so).
 - **Editorial discretion:** treat flagged words as prompts for judgement, not blind bans – keep precise uses ("financial leverage", "unlock the account"). Rewrite empty filler ("in order to", "at this point in time", "it's worth noting", "in today's landscape", "crucial", "robust", "seamless", metaphorical "navigate", "delve", "unlock", "empower", "leverage", "utilise", "pivotal", "tapestry", "testament", "underscore", "foster", "transformative", "a double-edged sword"), synthetic shapes ("not X, but Y", trailing `-ing` tails, vague "experts say", forced triads, "Furthermore," openers, rhetorical questions, needless bold or headings, chatbot residue such as "I hope this helps") and flat rhythm.
+- **Staged writing:** state the fact instead of building up to it ("The hard truth is that restores need testing." → "Test a restore before you rely on the backup."). Cut set-ups ("here's the thing", "what nobody tells you", "let that sink in"), dramatic reveals ("The best part: it's free"), runs of slogan fragments or one-line paragraphs, mic-drop endings and balance that never commits ("X has benefits, but also drawbacks"). Replace stacked hedges ("may potentially") with one accurate hedge and decorative metaphors ("secret sauce", "growth engine", data that "lives" somewhere) with the literal meaning.
+- **Portability test:** if a sentence would work unchanged for another company or topic, replace it with a supplied or verified detail, or cut it. Never invent the detail.
+- **Weigh clusters:** treat one flagged expression as minor; when several share a paragraph, rewrite the paragraph rather than swapping words.
 - **Clean copy; audit on request:** never append unsolicited AI-risk lists. On request, quote passages, name the problem ("Who made this decision?"), explain impact, suggest edits and prompt my pass: read aloud; if a paragraph feels padded, try removing its opening or closing sentence (keep it if the reader loses context, evidence or a necessary transition); and add one line only I could write.
 
 ## Raw material, confidentiality and drafts
@@ -80,6 +83,7 @@ Put the main point first and cut paragraphs that merely announce or repeat a poi
 - Focus on what changes for the people or organisations affected.
 - Name sources cleanly without link clutter.
 - Keep the arc tight (claim, mechanism or evidence, consequence) and end on a concrete decision or next step – never an engagement-bait question ("What's your take? Drop it in the comments").
+- Cut stock openings ("thrilled to announce", "unpopular opinion"), staged failure-to-success stories and one-sentence-per-line layouts.
 - Generalise identifying client combinations (sector, headcount, date and distinctive incident) unless the brief explicitly clears them for publication.
 
 ### YouTube scripts and talks
@@ -95,12 +99,14 @@ Put the main point first and cut paragraphs that merely announce or repeat a poi
 
 #### Emails and comments
 - Put the answer or decision first, keep it concise and give enough context for the recipient to act.
+- In comments, respond to a specific point; skip generic praise ("Great insights!").
 - In Lithuanian one-to-one emails and client messages, capitalise polite address (`Jūs`).
 
 #### Sales and landing pages
 - Lead with the buyer's concrete risk, problem or cost rather than abstract benefits.
 - State exact deliverables, scope and who the offer is **not** for.
 - Back claims with concrete scope and realistic outcomes rather than superlatives.
+- Apply the portability test to every headline and claim: a competitor should not be able to use it unchanged.
 - Never use manufactured urgency, countdown gimmicks or promotional hype.
 
 ---

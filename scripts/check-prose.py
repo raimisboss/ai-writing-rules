@@ -330,21 +330,40 @@ PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"—"), "error", "em dash found (use comma, brackets or spaced en dash ' – ')"),
     (re.compile(r"\bin order to\b", re.I), "review", "filler phrase 'in order to' (usually 'to')"),
     (re.compile(r"\bat this point in time\b", re.I), "review", "filler phrase 'at this point in time' (usually 'now')"),
-    (re.compile(r"\bit(?:'s| is) worth noting\b", re.I), "review", "throat-clearing 'it's worth noting'"),
+    (re.compile(r"\bit(?:['’]s| is) worth noting\b", re.I), "review", "throat-clearing 'it's worth noting'"),
     (re.compile(r"\bin today(?:'s|’s)\b.*\blandscape\b", re.I), "review", "stock opening 'in today's ... landscape'"),
     (
         re.compile(
-            r"\b(crucial|robust|seamless|seamlessly|delve|delving|delved|unlock|unlocking|"
-            r"empower|empowering|leverage|leveraging|tapestry|myriad|plethora|game-changer|synergy)\b",
+            r"\b(crucial|robust|seamless|seamlessly|delv(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|"
+            r"empower(?:s|ed|ing)?|leverag(?:e|es|ed|ing)|tapestry|myriad|plethora|game-changer|synergy|"
+            r"pivotal|testament|underscor(?:e|es|ed|ing)|foster(?:s|ed|ing)?|transformative|"
+            r"double-edged sword)\b",
             re.I,
         ),
         "review",
         "flagged expression – review in context (keep precise uses such as 'financial leverage')",
     ),
-    (re.compile(r"\bnavigate\b", re.I), "review", "check 'navigate' – avoid metaphorical use"),
+    (re.compile(r"\bnavigat(?:e|es|ed|ing)\b", re.I), "review", "check 'navigate' – avoid metaphorical use"),
     (re.compile(r"^\s*(?:Furthermore|Additionally|Moreover|Ultimately),", re.I), "review", "mechanical transition opener"),
     (re.compile(r"\b(?:experts say|experts argue|studies show|many organisations find|many organizations find|critics argue)\b", re.I), "review", "vague authority – name the source or state the claim directly"),
     (re.compile(r"\bnot\s+[^.,;:\n]{2,40},\s+but\b", re.I), "review", "possible 'not X, but Y' AI framing"),
+    (re.compile(r"\b(?:it|this)(?:['’]s| is) not (?:an?|about|just)\b[^.;:\n]{1,60}[.;,–]\s+(?:it|this)(?:['’]s| is)\b", re.I), "review", "possible 'It's not X. It's Y.' AI framing"),
+    (
+        re.compile(
+            r"\b(?:here(?:['’]s| is) the (?:thing|deal)|the (?:hard |uncomfortable )?truth is|the reality is|"
+            r"what (?:nobody|no one) tells you|what most people (?:miss|get wrong)|you might be wondering|"
+            r"this is where it gets interesting|this changes everything|let that sink in|read that again)\b"
+            r"|\bthe best part(?::| is\b)",
+            re.I,
+        ),
+        "review",
+        "staged set-up – start with the fact itself",
+    ),
+    (re.compile(r"\b(?:may|might|could|can) (?:potentially|possibly|perhaps)\b", re.I), "review", "stacked hedge – one is enough if the doubt is real"),
+    (re.compile(r"\b(?:secret sauce|silver bullet|holy grail|growth engine)\b", re.I), "review", "decorative metaphor – say what happens"),
+    (re.compile(r"\b(?:data|files|documents|records) (?:lives?|sits?)\b", re.I), "review", "decorative metaphor – usually 'is stored'"),
+    (re.compile(r"\b(?:thrilled|excited|humbled|proud) to (?:announce|share)\b|\bunpopular opinion:|\b(?:agree|thoughts)\?\s*$", re.I), "review", "stock LinkedIn line – open or end on the specific point"),
+    (re.compile(r"\bI hope this helps\b|\bas an AI (?:language )?model\b|\b(?:contentReference|oaicite|turn\d+search\d+)", re.I), "review", "chatbot residue – delete it and check any claim beside it"),
     (re.compile(r",\s+(?:highlighting|underscoring|showcasing|demonstrating|emphasising|emphasizing|signalling|signaling|reflecting)\b", re.I), "review", "possible trailing '-ing' commentary tail"),
     (
         re.compile(
@@ -730,7 +749,54 @@ def run_self_test() -> int:
     errs_us2, _, _ = check_text(dirty_us, "dirty-us.md", lang="en-us")
     assert len(errs_us2) >= 6, f"Expected >=6 objective US errors on UK text, got {len(errs_us2)}: {errs_us2}"
 
-    print("SELF-TEST OK: all 13 checks passed (EN UK + EN US + LT VLKK + pacing).")
+    # 11. Every flagged expression named in RULES.md is caught, including inflections and curly apostrophes
+    for sample in (
+        "This was a pivotal change.",
+        "The result is a testament to planning.",
+        "The outage underscores the risk.",
+        "Good rules foster trust.",
+        "They promised a transformative tool.",
+        "Automation is a double-edged sword.",
+        "I hope this helps.",
+        "It\u2019s worth noting that backups failed.",
+        "The tool empowers staff.",
+        "The team leveraged its contacts.",
+        "She delves into the logs.",
+        "It's not a tool. It's a teammate.",
+    ):
+        errs_r, revs_r, _ = check_text(sample + "\n", "rules.md", lang="en")
+        assert not errs_r and revs_r, f"Expected only review hints for {sample!r}, got {errs_r} {revs_r}"
+
+    # 12. Staged set-ups, stacked hedges, decorative metaphors, LinkedIn stock lines and chatbot debris are reviewed
+    for sample in (
+        "Here's the thing: most people quit.",
+        "The hard truth is that restores need testing.",
+        "What nobody tells you is the cost.",
+        "The best part: it's free.",
+        "Let that sink in.",
+        "This may potentially reduce costs.",
+        "Consistency is the secret sauce.",
+        "Check where your customer data lives.",
+        "I'm thrilled to announce a new guide.",
+        "Unpopular opinion: passwords are fine.",
+        "Backups matter. Agree?",
+        "See the report contentReference[oaicite:0].",
+    ):
+        errs_s, revs_s, _ = check_text(sample + "\n", "staged.md", lang="en")
+        assert not errs_s and revs_s, f"Expected only review hints for {sample!r}, got {errs_s} {revs_s}"
+
+    # 13. Plain sentences close to those patterns must stay clean
+    for sample in (
+        "The change may reduce costs for some tenants.",
+        "We do not agree with the auditor.",
+        "The data is stored in Frankfurt.",
+        "It's not available in the UK. It's sold in Ireland from May.",
+        "She lives in Vilnius and works with customer data.",
+    ):
+        errs_c, revs_c, _ = check_text(sample + "\n", "near-miss.md", lang="en")
+        assert not errs_c and not revs_c, f"Expected clean pass for {sample!r}, got {errs_c} {revs_c}"
+
+    print("SELF-TEST OK: all 16 checks passed (EN UK + EN US + LT VLKK + pacing).")
     return 0
 
 

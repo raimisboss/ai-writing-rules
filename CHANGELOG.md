@@ -7,6 +7,7 @@ All notable user-visible changes to this project are recorded here. The format f
 No version has been tagged yet. The first tag (for example `v1.0.0`) will move these entries into a release.
 
 ### Removed
+- The voice-example files: `WRITING-EXAMPLES.md`, `samples/`, `voice-guides/` and the private cases template. The rules are for avoiding AI slop, not imitating a writer.
 - Lithuanian: the style sheet, the three Lithuanian exports, `--lang lt` and the Lithuanian test briefs. They remain in the Git history.
 
 ### Added

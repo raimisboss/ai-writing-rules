@@ -6,7 +6,7 @@ These rules apply when you work on this repository itself, not when you use the 
 
 ## Repository maintenance
 
-- Canonical files to edit: `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md`, `WRITING-EXAMPLES.md`.
+- Canonical files to edit: `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md`.
 - Never modify canonical rule files without explicit approval; propose rule updates separately to prevent silent drift.
 - Rebuild all platform exports after editing: `python3 scripts/build-exports.py`
 - Rebuild and install the Antigravity rule: `python3 scripts/build-exports.py --install`

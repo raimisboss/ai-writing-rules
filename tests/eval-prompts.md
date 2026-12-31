@@ -89,7 +89,7 @@ Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pa
 
 When validating a major rule update against your own writing:
 
-1. Select **six fresh held-out passages** across your real formats  that do **not** appear in [WRITING-EXAMPLES.md](../WRITING-EXAMPLES.md) or `samples/`, including **one passage you would already publish as-is**.
+1. Select **six fresh held-out passages** across your real formats  that were not used to write the rules, including **one passage you would already publish as-is**.
 2. Run the **same model** twice on each passage in independent sessions with identical settings and edit requests: once **with** these rules loaded and once **without** them (confirm the baseline session has **no inherited global or custom writing rules** – disable `~/.gemini/config/rules/writing-rules-*.md`, ChatGPT Custom Instructions or Claude Preferences for the control run).
 3. Randomise the labels (A vs B), keep the answer key separate while reading each pair **blind** and score each pair as **Rules win / Tie / Baseline wins** (also run key regression checks across Claude and ChatGPT, not only Gemini).
 4. **Pass bar:** the guided edits preserve facts, attribution and confidentiality across all six passages, win on most passages that need work and leave the already-publishable passage substantially alone.

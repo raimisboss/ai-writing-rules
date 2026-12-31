@@ -2,7 +2,7 @@
 
 All prose rules, style sheets, format modules, generated platform exports,
 documentation and examples in this repository (`RULES.md`, `BRITISH-STYLE.md`,
-`US-STYLE.md`, `WRITING-EXAMPLES.md`, `formats/`,
+`US-STYLE.md`, `formats/`,
 `dist/`, `tests/`, `README.md`, `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`,
 `.claude/`) are licensed under the Creative Commons Attribution 4.0
 International Licence (CC BY 4.0).

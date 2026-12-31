@@ -4,7 +4,9 @@ All notable user-visible changes to this project are recorded here. The format f
 
 ## [Unreleased]
 
-No version has been tagged yet. The first tag (for example `v1.0.0`) will move these entries into a release.
+## [1.0.0] - 2026-12-31
+
+First release: English writing rules (British, with opt-in US) for avoiding AI slop, their platform exports and the prose checker. Lithuanian and the voice-example files, listed under Added and Removed below, were in the repository before this release and are not part of it.
 
 ### Removed
 - The voice-example files: `WRITING-EXAMPLES.md`, `samples/`, `voice-guides/` and the private cases template. The rules are for avoiding AI slop, not imitating a writer.

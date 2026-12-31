@@ -18,7 +18,7 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 - `CLAUDE.md` – Claude Code adapter (imports `BRITISH-STYLE.md`)
 - `GEMINI.md` – Gemini CLI adapter (imports `BRITISH-STYLE.md`)
 - `AGENTS.md` – Antigravity, Codex, Cursor and cross-agent adapter
-- `dist/all-in-one.md` – bilingual (EN + LT) upload for Claude.ai Projects, ChatGPT Projects / Custom GPTs and Gemini Gems
+- `dist/all-in-one.md` – British English upload for Claude.ai Projects, ChatGPT Projects / Custom GPTs and Gemini Gems
 - `dist/all-in-one-us.md` – opt-in US English upload for US teams and projects
 - `dist/chatgpt-custom-instructions.txt` – compact British English version under 1,500 characters for ChatGPT Custom Instructions
 - `dist/chatgpt-custom-instructions-us.txt` – compact US English version under 1,500 characters for ChatGPT Custom Instructions

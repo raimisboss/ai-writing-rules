@@ -430,7 +430,7 @@ PATTERNS_LT: list[tuple[re.Pattern[str], str, str]] = [
 IZE_RE = re.compile(r"\b([A-Za-z]+(?:ize|ized|izing|ization|izations|yze|yzed|yzing))\b", re.I)
 WORD_RE = re.compile(r"\b([A-Za-z]+)\b")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
-HTML_COMMENT_RE = re.compile(r"<!--.*?-->")
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 URL_RE = re.compile(r"https?://\S+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 LT_ABBREV_DOT_RE = re.compile(r"\b(m|d|val|min|pvz|t|y|mln|tūkst|Nr|str|p)\.(?=\s)", re.I)

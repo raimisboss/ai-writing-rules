@@ -7,7 +7,7 @@ Platform-agnostic, multilingual writing rules (British English, opt-in US Englis
 Edit only the canonical source files, then run `python3 scripts/build-exports.py` to rebuild every platform export cleanly with zero drift.
 
 **Canonical sources (edit these):**
-- `RULES.md` – lean core rules (~850 words: project-override rule, priorities, voice, logic, editing, verification)
+- `RULES.md` – lean core rules (~1,100 words: project-override rule, priorities, voice, logic, editing, verification)
 - `formats/` – on-demand format modules (`ebook.md`, `linkedin.md`, `youtube.md`, `email.md`)
 - `BRITISH-STYLE.md` – British spelling (`-ise`), idiom, double quotes, punctuation, dates, numbers and house style
 - `US-STYLE.md` – opt-in US English style sheet (`-ize`/`-yze`, US punctuation, dates and idiom)
@@ -68,7 +68,7 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 ## Commands
 
 ```bash
-# Rebuild all platform exports after editing canonical files (RULES.md, formats/*.md, BRITISH-STYLE.md or LITHUANIAN-STYLE.md)
+# Rebuild all platform exports after editing canonical files (RULES.md, formats/*.md, BRITISH-STYLE.md, US-STYLE.md or LITHUANIAN-STYLE.md)
 python3 scripts/build-exports.py
 
 # Rebuild and sync the local Antigravity rule in one step

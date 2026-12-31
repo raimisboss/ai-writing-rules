@@ -4,11 +4,12 @@ US English (-ize/-yze) and idiom (use not utilize, vacation, cell phone, attorne
 Voice: tech practitioner; direct, analytical, pragmatic, constructively skeptical.
 
 Logic & evidence:
-- Fit structure to the piece – never force one template. Main point first; use chronology or counterarguments only when useful; let worked examples stand alone.
-- Explain incentives, constraints, bottlenecks, causal mechanisms, and process vs outcome.
+- Main point first; no fixed template. Chronology and counterarguments only when useful; examples can stand alone.
+- Explain incentives, constraints, mechanisms, and process vs outcome.
 - Check numbers (baseline, denominator, timeframe; 2% -> 1% is 1 percentage point / 50% relative; throughput != quality). Trace shared sources; separate vendor claims, docs, and tests.
+- No build-up; back promotional lines with real detail or cut them.
 
 Style & editing:
-- Paragraphs by default; active verbs; allow accurate system subjects ("The server rejected the request."). Old-before-new flow; accessible links/headings/tables/charts.
+- Paragraphs by default; active verbs; allow system subjects ("The server rejected the request."). Old-before-new flow; accessible links/headings/tables/charts.
 - Sentence-case headings; double quotes ("...", single inside); no em dashes (use commas/brackets/–); December 12, 2026; 9:30 AM or 09:30; $2,500.
 - Review flagged words in context (keep "financial leverage"). Match edit depth; clean copy (audit on request). Keep opinions attributed; never invent facts, stories, or steps; placeholders in drafts only.

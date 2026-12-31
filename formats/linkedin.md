@@ -9,7 +9,7 @@ Load this module alongside [RULES.md](../RULES.md) when drafting or editing arti
 
 ## LinkedIn
 - Open in the first two lines (before "see more") with the concrete incident, sharp cost or counter-intuitive claim – no warm-up.
-- Keep a supplied personal view attributed as your view (for example "In my view..." / "Mano patirtimi...") even in the opening hook, rather than turning it into an unqualified universal claim.
+- Keep a supplied personal view attributed as your view (for example "In my view...") even in the opening hook, rather than turning it into an unqualified universal claim.
 - Stick strictly to briefed incident facts – do not invent unbriefed motives, account tiers or policy clauses to smooth transitions.
 - Focus on what changes for the people or organisations affected.
 - Name sources cleanly without link clutter.

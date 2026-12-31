@@ -6,12 +6,12 @@ These rules apply when you work on this repository itself, not when you use the 
 
 ## Repository maintenance
 
-- Canonical files to edit: `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md`, `LITHUANIAN-STYLE.md`, `WRITING-EXAMPLES.md`.
+- Canonical files to edit: `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md`, `WRITING-EXAMPLES.md`.
 - Never modify canonical rule files without explicit approval; propose rule updates separately to prevent silent drift.
 - Rebuild all platform exports after editing: `python3 scripts/build-exports.py`
-- Rebuild and install split Antigravity rules: `python3 scripts/build-exports.py --install`
+- Rebuild and install the Antigravity rule: `python3 scripts/build-exports.py --install`
 - Verify exports are in sync: `python3 scripts/build-exports.py --check`
-- Lint prose drafts: `python3 scripts/check-prose.py <file>` (add `--lang lt` for Lithuanian, `--stats`, `--script`, optional `--strict`)
+- Lint prose drafts: `python3 scripts/check-prose.py <file>` (add `--stats`, `--script`, optional `--strict`)
 
 ## Changelog and releases
 

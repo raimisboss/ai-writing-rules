@@ -7,4 +7,4 @@ Load this module alongside [RULES.md](../RULES.md) when drafting or editing spok
 - **Choose a clean spoken arc** when helpful (for example context → dated evidence or timeline → diagnosis → concrete action), without forcing every script into the same mould.
 - **Cite dates and primary sources aloud** cleanly rather than burying them in visual text.
 - **Separate production notes:** keep visual, on-screen text or B-roll cues on their own lines outside spoken prose.
-- **Check pacing:** run `python3 scripts/check-prose.py --script <file>` (add `--lang lt` for Lithuanian) to inspect 130 WPM runtime, long spoken sentences and the first-15-second hook preview.
+- **Check pacing:** run `python3 scripts/check-prose.py --script <file>` to inspect 130 WPM runtime, long spoken sentences and the first-15-second hook preview.

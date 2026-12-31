@@ -2,6 +2,8 @@
 
 Platform-agnostic writing rules for avoiding AI slop (British English and opt-in US English), style sheets and deterministic prose checker for **Gemini / Antigravity, Claude and ChatGPT**.
 
+Current version: **1.0.0** ([release notes](CHANGELOG.md)).
+
 ## Repository layout
 
 Edit only the canonical source files, then run `python3 scripts/build-exports.py` to rebuild every platform export cleanly with zero drift.

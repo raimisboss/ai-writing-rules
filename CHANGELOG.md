@@ -6,6 +6,9 @@ All notable user-visible changes to this project are recorded here. The format f
 
 No version has been tagged yet. The first tag (for example `v1.0.0`) will move these entries into a release.
 
+### Removed
+- Lithuanian: the style sheet, the three Lithuanian exports, `--lang lt` and the Lithuanian test briefs. They remain in the Git history.
+
 ### Added
 - Writing rules, British and Lithuanian style sheets, platform exports and the prose checker (first public version, 12 December 2026).
 - Opt-in US English style sheet, `--lang en-us` checker mode and US exports.

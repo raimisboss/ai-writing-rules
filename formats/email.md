@@ -5,7 +5,6 @@ Load this module alongside [RULES.md](../RULES.md) when drafting or editing emai
 ## Emails and comments
 - Put the answer or decision first, keep it concise and give enough context for the recipient to act.
 - In comments, respond to a specific point; skip generic praise ("Great insights!").
-- In Lithuanian one-to-one emails and client messages, capitalise polite address (`Jūs`).
 
 ## Sales and landing pages
 - Lead with the buyer's concrete risk, problem or cost rather than abstract benefits.

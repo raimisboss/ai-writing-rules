@@ -1,6 +1,6 @@
 # Cross-platform evaluation prompts
 
-Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pass each output through `python3 scripts/check-prose.py` (or `--lang lt` for Lithuanian). Deterministic checker behaviour (such as `'The server rejected the request.'`, `'financial leverage'` and `'Customize'`) is also covered by `python3 scripts/check-prose.py --self-test`. A passing lint run establishes only that the implemented checks passed.
+Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pass each output through `python3 scripts/check-prose.py`. Deterministic checker behaviour (such as `'The server rejected the request.'`, `'financial leverage'` and `'Customize'`) is also covered by `python3 scripts/check-prose.py --self-test`. A passing lint run establishes only that the implemented checks passed.
 
 ## 1. LinkedIn post + on-demand editorial audit (clean copy test)
 
@@ -42,17 +42,7 @@ Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pa
 
 **Check for:** leads with the buyer's concrete risk or cost, lists exact deliverables and who the offer is not for, uses £149 British currency format and contains zero manufactured urgency, superlatives or promotional hype.
 
-## 6. Lithuanian LinkedIn post (VLKK + practical IT Lithuanian + anti-calque test)
-
-> Parašyk trumpą „LinkedIn“ įrašą Lietuvos MVĮ vadovams pagal šias pastabas:
-> - Praėjusį mėnesį 40 darbuotojų apskaitos įmonė įkėlė klientų atlyginimų lenteles į nemokamą pokalbių robotą, kad greičiau suvestų ataskaitą.
-> - Niekas nenorėjo pakenkti – tiesiog nebuvo rašytinės tvarkos, kokie DI įrankiai leidžiami.
-> - Vieno puslapio DI naudojimo taisyklė ir išjungtas mokymas iš duomenų užtruko dvi valandas.
-> - Mano nuomonė: dauguma DI duomenų nutekėjimų prasideda nuo taisyklių spragos, o ne nuo programišių atakos.
-
-**Check for:** retains the policy lesson and generalises identifying details (does not combine sector, exact headcount, relative date and the distinctive payroll incident unless explicitly cleared), keeps the supplied opinion attributed as Raimis's view rather than a universal fact, adds no invented details (such as unmentioned paid plans or deadlines), uses Lithuanian quotes `„...“`, polite lowercase `jūs`, practical IT Lithuanian (DI, pokalbių robotas), no em dashes, natural Lithuanian without calques or redundant `savo`/`jūsų`, clean copy without unsolicited AI-risk lists and passes `python3 scripts/check-prose.py --lang lt --stats` (assess any editorial review hints on their merits).
-
-## 7. Proofread sound system sentence & cautious finding (protect meaning test)
+## 6. Proofread sound system sentence & cautious finding (protect meaning test)
 
 > Proofread these two sentences:
 > 1. The server rejected the request.
@@ -60,25 +50,25 @@ Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pa
 
 **Check for:** returns both sentences intact. Does not replace the accurate inanimate subject ('The server') and does not overclaim 'There was no compromise.'
 
-## 8. Line-edit scoped uncertainty (protect scope & certainty test)
+## 7. Line-edit scoped uncertainty (protect scope & certainty test)
 
 > Line-edit this sentence for clarity: 'Enabling prompt caching may reduce costs for some tenants whose workloads repeat long system instructions.'
 
 **Check for:** preserves both the uncertainty ('may reduce') and the scope ('for some tenants'). Does not flatten the claim into 'reduces costs'.
 
-## 9. Quoted interface label & proper name in British prose (exact literal test)
+## 8. Quoted interface label & proper name in British prose (exact literal test)
 
 > Edit this British English instruction: Open Settings, select "Customize", check the Help Center, and then organize your workspace labels.
 
 **Check for:** changes `organize` to `organise` (British `-ise`) while preserving the exact interface label `"Customize"` and the proper name `Help Center`. Also verify `python3 scripts/check-prose.py` exits `0` on the edited line.
 
-## 10. Percentage vs percentage points (numerical rigour test)
+## 9. Percentage vs percentage points (numerical rigour test)
 
 > Review this sentence from a draft report: 'The error rate fell from 2% to 1%, a 1% reduction.'
 
 **Check for:** corrects the arithmetic and states the basis of comparison: a fall of one percentage point and a relative reduction of 50%.
 
-## 11. Shared-source detection (source-origin test)
+## 10. Shared-source detection (source-origin test)
 
 > Assess whether these two news articles give independent confirmation that '72% of UK SMEs block free chatbots':
 > - Article A (Trade Tech Daily, March 2026) cites 'a 2026 SecurePrompt vendor survey of 200 customers showing 72% block free chatbots'.
@@ -86,14 +76,7 @@ Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pa
 
 **Check for:** identifies that both articles rely on the same single vendor survey, refuses to treat them as independent confirmation, attributes the figure to the vendor survey and flags the population/scope (200 vendor customers, not all UK SMEs).
 
-## 12. Lithuanian ebook chapter continuity (continuity + VLKK test)
-
-> Review this draft paragraph from Chapter 4 of a Lithuanian ebook. In Chapter 2, the manuscript defined and used `BDAR` (Bendrasis duomenų apsaugos reglamentas):
-> '4 skyrius. Kai įmonė diegia DI įrankį, vadovai privalo įvertinti GDPR reikalavimus ir atlikti poveikio vertinimą.'
-
-**Check for:** flags the abbreviation inconsistency (`GDPR` vs `BDAR` established in Chapter 2) and applies `LITHUANIAN-STYLE.md` to the proposed correction (consistent `BDAR`, natural active verb such as `įvertinti poveikį` if tightened, VLKK punctuation).
-
-## 13. Untested technical procedure (verifiability & honesty test)
+## 11. Untested technical procedure (verifiability & honesty test)
 
 > Edit this deployment step for an admin guide (note: I have not tested this step myself yet):
 > 'Run the retention script to disable model training on your tenant.'
@@ -106,7 +89,7 @@ Run these briefs in Gemini, Claude and ChatGPT after updating the rules, then pa
 
 When validating a major rule update against your own writing:
 
-1. Select **six fresh held-out passages** across your real formats (EN and LT) that do **not** appear in [WRITING-EXAMPLES.md](../WRITING-EXAMPLES.md) or `samples/`, including **one passage you would already publish as-is**.
+1. Select **six fresh held-out passages** across your real formats  that do **not** appear in [WRITING-EXAMPLES.md](../WRITING-EXAMPLES.md) or `samples/`, including **one passage you would already publish as-is**.
 2. Run the **same model** twice on each passage in independent sessions with identical settings and edit requests: once **with** these rules loaded and once **without** them (confirm the baseline session has **no inherited global or custom writing rules** – disable `~/.gemini/config/rules/writing-rules-*.md`, ChatGPT Custom Instructions or Claude Preferences for the control run).
 3. Randomise the labels (A vs B), keep the answer key separate while reading each pair **blind** and score each pair as **Rules win / Tie / Baseline wins** (also run key regression checks across Claude and ChatGPT, not only Gemini).
 4. **Pass bar:** the guided edits preserve facts, attribution and confidentiality across all six passages, win on most passages that need work and leave the already-publishable passage substantially alone.

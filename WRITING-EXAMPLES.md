@@ -4,11 +4,10 @@ This file is a stub awaiting Raimis Boss's own passages. Earlier third-party and
 
 ## What to add
 
-Start with **three real before-and-after edits** that reveal distinct editorial decisions (cap this file around 3–5 diverse pairs so examples guide voice without bloating context):
+Start with **two real before-and-after edits** that reveal distinct editorial decisions (cap this file around 3–5 diverse pairs so examples guide voice without bloating context):
 
 1. A **client email** you shortened.
 2. A **technical passage** where you restored a qualification or scope limit.
-3. A **Lithuanian passage** you rewrote because the original sounded translated.
 
 Use your actual sent or published wording as **After**, pair it with the raw notes or initial draft as **Before**, and add one sentence explaining the choice. Where an after-passage uses a personal story, the before-passage must contain the raw notes it came from, so the pair shows editing rather than inventing.
 
@@ -18,7 +17,7 @@ Use your actual sent or published wording as **After**, pair it with the raw not
 ## <Short label for the edit choice>
 
 **Format:** <article | LinkedIn | YouTube | email | ebook>
-**Language:** <EN | LT>
+**Language:** <UK | US>
 
 **Before (raw notes or original draft)**
 

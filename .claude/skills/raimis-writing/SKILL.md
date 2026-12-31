@@ -1,7 +1,7 @@
 ---
 name: raimis-writing
-description: Draft, rewrite, proofread, edit or audit English (British -ise) or Lithuanian (VLKK, practical IT) prose on Raimis Boss's behalf (articles, LinkedIn posts, YouTube scripts, ebooks, technical procedures, emails or sales pages). Loads RULES.md plus only the matching format and language files on demand so coding sessions stay uncluttered.
-argument-hint: [format: ebook|linkedin|youtube|email] [lang: en|lt]
+description: Draft, rewrite, proofread, edit or audit English (British -ise) prose on Raimis Boss's behalf (articles, LinkedIn posts, YouTube scripts, ebooks, technical procedures, emails or sales pages). Loads RULES.md plus only the matching format and language files on demand so coding sessions stay uncluttered.
+argument-hint: [format: ebook|linkedin|youtube|email]
 ---
 
 # Raimis Boss writing skill
@@ -18,10 +18,8 @@ Use this skill whenever brainstorming, drafting, rewriting, proofreading, editin
    - Emails, comments or sales pages → `formats/email.md`
 3. **Load only the matching language style sheet:**
    - English → `BRITISH-STYLE.md`
-   - Lithuanian → `LITHUANIAN-STYLE.md`
 4. **Use real voice samples when present:** check `WRITING-EXAMPLES.md`, `samples/<format>/`, `voice-guides/<format>.md` and any local private `private/cases-and-stances.md`. Never treat stub/placeholder text as Raimis's voice.
 5. **Run deterministic checks on final drafts when a shell is available:**
    - English: `python3 scripts/check-prose.py --stats <file>` (or `--script` for video scripts)
-   - Lithuanian: `python3 scripts/check-prose.py --lang lt --stats <file>`
    - Assess any `[review]` or `[quote-review]` hints in context; a passing lint run establishes only that implemented checks passed.
-6. **Protect canonical rules from drift:** never edit `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md` or `LITHUANIAN-STYLE.md` without explicit approval; propose suggested rule updates separately.
+6. **Protect canonical rules from drift:** never edit `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md` or `US-STYLE.md` without explicit approval; propose suggested rule updates separately.

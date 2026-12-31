@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic checker for Raimis Boss English (UK) and Lithuanian (VLKK) prose rules.
+"""Deterministic checker for Raimis Boss English (UK and US) prose rules.
 
 Exit behaviour:
     - Exits 1 on objective spelling, date or punctuation [error] hits.
@@ -8,7 +8,6 @@ Exit behaviour:
 
 Usage:
     python3 scripts/check-prose.py path/to/draft.md [more_files...]
-    python3 scripts/check-prose.py --lang lt --stats path/to/lt-draft.md
     python3 scripts/check-prose.py --script path/to/youtube-script.md
     python3 scripts/check-prose.py --self-test
     cat draft.md | python3 scripts/check-prose.py -
@@ -411,46 +410,14 @@ PATTERNS_EN_US: list[tuple[re.Pattern[str], str, str]] = [
     *PATTERNS_EN_SHARED,
 ]
 
-# Objective mechanical errors vs editorial suggestions (Lithuanian)
-PATTERNS_LT: list[tuple[re.Pattern[str], str, str]] = [
-    # Objective VLKK mechanical errors
-    (re.compile(r"—"), "error", "ilgasis brūkšnys (—) – naudokite brūkšnį su tarpais ( – ) arba be tarpų ribose (–)"),
-    (re.compile(r'["”]'), "error", "nelietuviškos kabutės – naudokite lietuviškas „...“"),
-    (re.compile(r"(?:(?<=^)|(?<=[\s(\[–-]))'[^'\n]+'(?=$|[\s.,;:!?)\]])"), "error", "nelietuviškos viengubos kabutės – naudokite lietuviškas „...“"),
-    (re.compile(r"\b\d{1,2}:\d{2}\s+val\."), "error", "prie laiko su dvitaškiu „val.“ nerašoma (VLKK) – rašykite „14:30“ arba „14.30 val.“"),
-    (re.compile(r"\d+(?:[.,]\d+)?[%€]"), "error", "trūksta tarpo prieš % arba € (pvz., 12 %, 149 €)"),
-    (re.compile(r"€\s*\d"), "error", "eurų ženklas lietuvių kalboje rašomas po skaičiaus su tarpu (pvz., 149 €)"),
-    (re.compile(r"^\s*#{1,6}\s+.*\.\s*$"), "error", "antraštės gale taškas nerašomas (VLKK)"),
-    (re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b"), "error", "angliškas mėnesio pavadinimas lietuviškame tekste"),
-    # Editorial judgement suggestions (never fail default run)
-    (re.compile(r"\bšiandieniniame\s+sparčiai\s+besikeičiančiame\b", re.I), "review", "šabloninė DI įžanga"),
-    (re.compile(r"\bskaitmeniniame\s+amžiuje\b", re.I), "review", "šabloninė DI įžanga"),
-    (re.compile(r"\b(?:nenuginčijama,\s+kad|verta\s+paminėti)\b", re.I), "review", "tuščia DI frazė"),
-    (re.compile(r"\bvaidina\s+svarbų\s+vaidmenį\b", re.I), "review", "galimas vertalas – dažnai geriau 'turi įtakos' arba 'svarbu'"),
-    (re.compile(r"\bdienos\s+pabaigoje\b", re.I), "review", "galimas vertalas – dažnai geriau 'galiausiai' arba 'iš esmės'"),
-    (re.compile(r"\bsuteikia\s+unikalią\s+galimybę\b", re.I), "review", "rinkodaros klišė"),
-    (re.compile(r"\batskleis(?:ti|kite)\b[^.\n]{0,30}\bpotencial", re.I), "review", "galimas vertalas ('unlock potential')"),
-    (re.compile(r"\bįgalin(?:ti|a|o|s|ant|ame|ate)\b", re.I), "review", "patikrinkite 'įgalinti' – dažnas 'empower' vertalas (dažnai geriau 'padėti' ar 'leisti')"),
-    (re.compile(r"\b(?:ką\s+manote\s+jūs\?|parašykite\s+komentaruose)\b", re.I), "review", "dirbtinė LinkedIn pabaiga"),
-    (re.compile(r"\btai\s+ne\s+tik\b[^.\n]{2,50}\btai\b", re.I), "review", "galimas DI šablonas 'tai ne tik X, tai – Y'"),
-    (re.compile(r",\s+(?:taip\s+)?(?:pabrėžiant|atveriant|parodant|atskleidžiant|išryškinant)\b", re.I), "review", "galima tuščia dalyvinė uodega sakinio gale"),
-    (re.compile(r"\b(?:ekspertai\s+teigia|tyrimai\s+rodo|daugelis\s+įmonių\s+pastebi)\b", re.I), "review", "nekonkretus autoritetas – nurodykite šaltinį arba teikite mintį tiesiai"),
-    (re.compile(r"\b(?:atlikti\s+vertinimą|priimti\s+sprendimą|vykdyti\s+tyrimą)\b", re.I), "review", "paslėptas veiksmažodis – geriau 'įvertinti', 'nuspręsti', 'ištirti'"),
-    (re.compile(r"\bnaviguot(?:i|a|o|ume|ė)\b", re.I), "review", "patikrinkite 'naviguoti' – venkite perkeltinės reikšmės"),
-    (re.compile(r"\bskland(?:us|i|ūs|žios|žiai|žią)\b", re.I), "review", "patikrinkite 'sklandus' – dažnas 'seamless' vertalas"),
-]
-
 IZE_RE = re.compile(r"\b([A-Za-z]+(?:ize|ized|izing|ization|izations|yze|yzed|yzing))\b", re.I)
 WORD_RE = re.compile(r"\b([A-Za-z]+)\b")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 URL_RE = re.compile(r"https?://\S+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
-LT_ABBREV_DOT_RE = re.compile(r"\b(m|d|val|min|pvz|t|y|mln|tūkst|Nr|str|p)\.(?=\s)", re.I)
-LT_POSSESSIVE_RE = re.compile(r"\b(?:savo|jūsų)\b", re.I)
 INLINE_DOUBLE_QUOTE_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
 INLINE_SINGLE_QUOTE_RE = re.compile(r"(?:(?<=^)|(?<=[\s(\[–-]))'([^'\n]+)'(?=$|[\s.,;:!?)\]])")
-INLINE_LT_QUOTE_RE = re.compile(r"„([^“\n]+)“")
 
 
 def strip_non_prose(line: str) -> str:
@@ -540,7 +507,6 @@ def analyse_pacing(
     text: str,
     filename: str,
     script_mode: bool,
-    lang: str = "en",
 ) -> tuple[dict[str, object], list[str]]:
     """Compute word count, 130 WPM spoken duration, sentence length and rhythm hints."""
     paragraphs = extract_prose_paragraphs(text)
@@ -552,10 +518,9 @@ def analyse_pacing(
     for start_line, para in paragraphs:
         words = re.findall(r"\b[\w'-]+\b", para)
         all_words.extend(words)
-        split_source = LT_ABBREV_DOT_RE.sub(r"\1<DOT>", para) if lang == "lt" else para
         sentences = [
-            s.replace("<DOT>", ".").strip()
-            for s in SENTENCE_SPLIT_RE.split(split_source)
+            s.strip()
+            for s in SENTENCE_SPLIT_RE.split(para)
             if s.strip()
         ]
         para_lengths: list[int] = []
@@ -624,11 +589,7 @@ def check_text(
         stripped = raw_line.strip()
         is_blockquote = stripped.startswith(">")
         line = strip_non_prose(raw_line)
-        quoted_spans = (
-            find_spans(line, (INLINE_DOUBLE_QUOTE_RE, INLINE_SINGLE_QUOTE_RE, INLINE_LT_QUOTE_RE))
-            if lang in ("en", "en-us")
-            else find_spans(line, (INLINE_LT_QUOTE_RE,))
-        )
+        quoted_spans = find_spans(line, (INLINE_DOUBLE_QUOTE_RE, INLINE_SINGLE_QUOTE_RE))
         proper_spans = find_spans(line, (PROPER_NAME_SPANS_RE,))
 
         if lang == "en":
@@ -652,7 +613,7 @@ def check_text(
                     record("review", in_q, idx, f"'{word}' – {CONTEXT_WORDS[low]}")
 
             patterns = PATTERNS_EN
-        elif lang == "en-us":
+        else:
             for m in WORD_RE.finditer(line):
                 word = m.group(1)
                 low = word.lower()
@@ -663,17 +624,13 @@ def check_text(
                     record("error", in_q, idx, f"'{word}' -> {UK_EXACT_WORDS[low]}")
 
             patterns = PATTERNS_EN_US
-        else:
-            patterns = PATTERNS_LT
-            if len(LT_POSSESSIVE_RE.findall(line)) >= 2:
-                record("review", is_blockquote, idx, "pakartoti įvardžiai 'savo'/'jūsų' vienoje eilutėje – patikrinkite, ar nėra pertekliniai")
 
         for pattern, severity, message in patterns:
             for m in pattern.finditer(line):
                 in_q = is_blockquote or inside_spans(m.start(), m.end(), quoted_spans)
                 record(severity, in_q, idx, f"{message} (matched: '{m.group(0)}')")
 
-    stats, pacing_reviews = analyse_pacing(text, filename, script_mode=script_mode, lang=lang)
+    stats, pacing_reviews = analyse_pacing(text, filename, script_mode=script_mode)
     if include_pacing or script_mode:
         reviews.extend(pacing_reviews)
 
@@ -741,36 +698,13 @@ def run_self_test() -> int:
     _, revs_script, _ = check_text(long_script, "script.md", lang="en", script_mode=True)
     assert any("long script sentence" in r for r in revs_script), f"Expected long script warning, got {revs_script}"
 
-    # 7. Clean Lithuanian VLKK prose must pass cleanly
-    clean_lt = (
-        "## Kaip sustabdyti duomenų nutekėjimą\n\n"
-        "Praėjusį mėnesį 40 darbuotojų apskaitos įmonė įkėlė klientų atlyginimų lenteles į nemokamą pokalbių robotą. "
-        "Niekas nenorėjo pakenkti – įmonė tiesiog neturėjo aiškios taisyklės. "
-        "2026 m. gruodžio 11 d. vadovai parengė vieno puslapio tvarką už 149 € ir sumažino riziką 80 %.\n"
-    )
-    errs_lt, revs_lt, stats_lt = check_text(clean_lt, "clean-lt.md", lang="lt", include_pacing=True)
-    assert not errs_lt and not revs_lt, f"Expected clean LT pass, got errors={errs_lt}, reviews={revs_lt}"
-    assert stats_lt["words"] > 30, f"Unexpected LT stats: {stats_lt}"
-    assert stats_lt["sentences"] == 3, f"Expected 3 LT sentences (date dots must not split sentences), got {stats_lt['sentences']}"
-
-    # 8. Dirty Lithuanian: objective VLKK errors (incl. single quotes & '14:30 val.') fail; calques emit reviews
-    dirty_lt = (
-        "## Antraštė su tašku.\n\n"
-        "Šiandieniniame sparčiai besikeičiančiame pasaulyje \"ChatGPT\" ir 'Claude' vaidina svarbų vaidmenį — "
-        "susitikimas 14:30 val., dienos pabaigoje tai įgalina jūsų komandą pasiekti savo tikslus už 149€ ir 12%, taip pabrėžiant svarbą. "
-        "Ekspertai teigia, kad reikia atlikti vertinimą.\n"
-    )
-    errs_lt2, revs_lt2, _ = check_text(dirty_lt, "dirty-lt.md", lang="lt")
-    assert len(errs_lt2) >= 7, f"Expected >=7 objective LT errors, got {len(errs_lt2)}: {errs_lt2}"
-    assert len(revs_lt2) >= 7, f"Expected >=7 LT editorial reviews, got {len(revs_lt2)}: {revs_lt2}"
-
-    # 9. Context-dependent English terms ('dialog box', 'fiscal year') emit editorial reviews, not hard errors
+    # 7. Context-dependent English terms ('dialog box', 'fiscal year') emit editorial reviews, not hard errors
     ctx_en = "Open the dialog box to export the US fiscal year summary.\n"
     errs_ctx, revs_ctx, _ = check_text(ctx_en, "context.md", lang="en")
     assert not errs_ctx, f"Context-dependent EN terms must not hard-fail: {errs_ctx}"
     assert len(revs_ctx) == 2 and all("[review]" in r for r in revs_ctx), f"Expected 2 editorial reviews, got {revs_ctx}"
 
-    # 10. Clean US prose (--lang en-us) passes; UK spellings & UK dates fail as [error]
+    # 8. Clean US prose (--lang en-us) passes; UK spellings & UK dates fail as [error]
     clean_us = (
         "On December 12, 2026, the organization analyzed its retention policy and updated Help Center links. "
         "Staff can compromise security when they utilize unapproved tools, so the team set clear rules.\n"
@@ -783,9 +717,9 @@ def run_self_test() -> int:
     errs_us2, _, _ = check_text(dirty_us, "dirty-us.md", lang="en-us")
     assert len(errs_us2) >= 6, f"Expected >=6 objective US errors on UK text, got {len(errs_us2)}: {errs_us2}"
 
-    # 11. Every flagged expression named in RULES.md is caught, including inflections and curly apostrophes
-    # 12. Staged set-ups, stacked hedges, decorative metaphors, LinkedIn stock lines and chatbot debris are reviewed
-    # 13. 'table', 'practice' and 'program' are reviewed only where the wrong sense or spelling is likely
+    # 9. Every flagged expression named in RULES.md is caught, including inflections and curly apostrophes
+    # 10. Staged set-ups, stacked hedges, decorative metaphors, LinkedIn stock lines and chatbot debris are reviewed
+    # 11. 'table', 'practice' and 'program' are reviewed only where the wrong sense or spelling is likely
     expected_hints = {
         "flagged expression": (
             "This was a pivotal change.",
@@ -838,7 +772,7 @@ def run_self_test() -> int:
                 f"Expected exactly one {fragment!r} hint for {sample!r}, got {errs_h} {revs_h}"
             )
 
-    # 14. Plain sentences close to those patterns must stay clean (guards against false alarms)
+    # 12. Plain sentences close to those patterns must stay clean (guards against false alarms)
     for sample in (
         "The change may reduce costs for some tenants.",
         "We do not agree with the auditor.",
@@ -859,21 +793,21 @@ def run_self_test() -> int:
         errs_c, revs_c, _ = check_text(sample + "\n", "near-miss.md", lang="en")
         assert not errs_c and not revs_c, f"Expected clean pass for {sample!r}, got {errs_c} {revs_c}"
 
-    # 15. '~~~' fences and HTML comments are not prose; line numbers and nearby prose still count
+    # 13. '~~~' fences and HTML comments are not prose; line numbers and nearby prose still count
     for hidden in ("~~~\norganize\n~~~\n", "```\n~~~\norganize\n```\n", "<!-- organize -->\n", "<!--\norganize\n-->\n"):
         errs_x, revs_x, _ = check_text(hidden, "hidden.md", lang="en")
         assert not errs_x and not revs_x, f"Expected {hidden!r} to be skipped, got {errs_x} {revs_x}"
     errs_x, _, _ = check_text("<!-- note --> organize\nUse `<!--` then organize.\n<!-- unclosed\norganize\n", "seen.md", lang="en")
     assert [e.split(":")[1] for e in errs_x] == ["1", "2", "4"], f"Expected errors on lines 1, 2 and 4, got {errs_x}"
 
-    # 16. Ordinal dates fail; a mechanical opener is caught after a full stop as well
+    # 14. Ordinal dates fail; a mechanical opener is caught after a full stop as well
     for lang, sample in (("en", "We met on December 3rd, 2026."), ("en-us", "We met on 3rd December 2026.")):
         errs_d, _, _ = check_text(sample + "\n", "date.md", lang=lang)
         assert len(errs_d) == 1 and "date format" in errs_d[0], f"Expected date error for {sample!r}, got {errs_d}"
     _, revs_m, _ = check_text("Costs rose. Moreover, staff left.\n", "opener.md", lang="en")
     assert len(revs_m) == 1 and "transition opener" in revs_m[0], f"Expected opener hint, got {revs_m}"
 
-    # 17. Social and sales set-ups and engagement bait found in drafts written without the rules
+    # 15. Social and sales set-ups and engagement bait found in drafts written without the rules
     for fragment, samples in {
         "staged set-up": (
             "But here's the problem.",
@@ -909,14 +843,14 @@ def run_self_test() -> int:
     _, revs_dup, _ = check_text("The failure exposed a fault, underscoring the risk.\n", "dup.md", lang="en")
     assert len(revs_dup) == 1, f"Expected one hint for one word, got {revs_dup}"
 
-    print("SELF-TEST OK: all 17 check groups passed (EN UK + EN US + LT VLKK + pacing).")
+    print("SELF-TEST OK: all 15 check groups passed (EN UK + EN US + pacing).")
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check prose against Raimis Boss English (UK/US) and Lithuanian (VLKK) rules.")
+    parser = argparse.ArgumentParser(description="Check prose against Raimis Boss English (UK/US) rules.")
     parser.add_argument("files", nargs="*", help="Markdown or text files to check, or '-' for stdin")
-    parser.add_argument("--lang", choices=["en", "en-us", "lt"], default="en", help="Language ruleset: 'en' (UK default), 'en-us' (US), or 'lt'")
+    parser.add_argument("--lang", choices=["en", "en-us"], default="en", help="Language ruleset: 'en' (UK default) or 'en-us' (US)")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on review hints as well as errors")
     parser.add_argument("--stats", action="store_true", help="Print word count, 130 WPM spoken duration and rhythm hints")
     parser.add_argument("--script", action="store_true", help="Enable YouTube/avatar script pacing checks (<= 20-word sentences + first-15s preview)")

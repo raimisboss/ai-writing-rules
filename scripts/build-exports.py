@@ -111,10 +111,6 @@ def make_standalone_rules(rules_text: str, language: str = "en") -> str:
         text,
     )
     text = text.replace(
-        " (plus [Writing examples](WRITING-EXAMPLES.md) once populated)",
-        "",
-    )
-    text = text.replace(
         " (`scripts/check-prose.py`; passing lint confirms only implemented checks)",
         "",
     )
@@ -188,7 +184,7 @@ def build_all_targets() -> dict[Path, str]:
 
     repository_md = (
         "## Repository maintenance\n\n"
-        + "- Canonical files to edit: `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md`, `WRITING-EXAMPLES.md`.\n"
+        + "- Canonical files to edit: `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md`.\n"
         + "- Never modify canonical rule files without explicit approval; propose rule updates separately to prevent silent drift.\n"
         + "- Rebuild all platform exports after editing: `python3 scripts/build-exports.py`\n"
         + "- Rebuild and install the Antigravity rule: `python3 scripts/build-exports.py --install`\n"

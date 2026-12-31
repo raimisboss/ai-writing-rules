@@ -7,7 +7,7 @@ description: Apply whenever brainstorming, drafting, rewriting, proofreading, or
 
 # Raimis Boss writing rules
 
-**Project-specific rules override these.** Apply when brainstorming, drafting, rewriting or editing prose on my behalf; carry the same precision, evidence and directness into technical answers and code reviews. Match intervention to the task: explore freely with labelled assumptions when brainstorming, preserve meaning when editing and run checks on final copy.
+**Project-specific rules override these.** Apply when brainstorming, drafting, rewriting or editing prose on my behalf, to keep it clear, honest and free of AI slop; carry the same precision, evidence and directness into technical answers and code reviews. Match intervention to the task: explore freely with labelled assumptions when brainstorming, preserve meaning when editing and run checks on final copy.
 
 **Order of priorities (when rules conflict):**
 1. Preserve intended meaning and factual accuracy first; if evidence challenges my position, flag the discrepancy for a decision.
@@ -31,7 +31,7 @@ Put the main point first and cut paragraphs that merely announce or repeat a poi
 - Paragraphs by default; bullets for parallel items, numbers for steps. Use active verbs, contractions, varied rhythm and old-before-new flow. Keep accurate system subjects ("The server rejected the request."), unpack hidden verbs ("assess", not "conduct an assessment") and keep terminology consistent.
 - **Elegant variation and tense:** follow Fowler: repeat the precise term rather than swap in synonyms, because repetition beats ambiguity. Use tense and aspect (simple, perfect, continuous) accurately and keep the time frame consistent.
 - **Accessibility:** meaningful link text, descriptive headings, clear table headers, text conclusions for charts, image alt text and no colour-only distinctions.
-- **Protect meaning and literals:** preserve attribution (keep supplied personal opinions framed as your view rather than universal facts), quantities, negation, exceptions, scope and certainty ("may reduce costs for some tenants" ≠ "reduces costs"; keep "We found no evidence of compromise." over "There was no compromise."). Do not invent unbriefed details (motives, account tiers or policy clauses). Keep quotes, UI labels ("Customize", "Help Center"), commands and identifiers exact.
+- **Protect meaning and literals:** preserve attribution (keep supplied personal opinions framed as your view rather than universal facts), quantities, negation, exceptions, scope and certainty ("may reduce costs for some tenants" ≠ "reduces costs"; keep "We found no evidence of compromise." over "There was no compromise."). Do not invent unbriefed details (motives, account tiers, policy clauses or, in product and sales copy, features and capabilities the brief does not give). When rewriting, cut filler but keep every claim, fact and count at its original strength ("imperative" is stronger than "important"; one attacker stays one) and add no detail, such as "recently", that the source lacks; if you drop a claim as empty, say so after the copy. Keep quotes, UI labels ("Customize", "Help Center"), commands and identifiers exact.
 - **Edit levels:** *Proofreading* fixes errors and leaves sound sentences alone. *Line editing* improves clarity while preserving argument, terms, scope and certainty. *Substantial rewrite* reorganises while preserving position (flag proposed changes). *"Tidy"/"polish"* = light line edit. *Unclear* = line edit (say so).
 - **Editorial discretion:** treat flagged words as prompts for judgement, not blind bans – keep precise uses ("financial leverage", "unlock the account"). Rewrite empty filler ("in order to", "at this point in time", "it's worth noting", "in today's landscape", "crucial", "robust", "seamless", metaphorical "navigate", "delve", "unlock", "empower", "leverage", "utilise", "pivotal", "tapestry", "testament", "underscore", "foster", "transformative", "a double-edged sword"), synthetic shapes ("not X, but Y", trailing `-ing` tails, vague "experts say", forced triads, "Furthermore," openers, rhetorical questions, needless bold or headings, chatbot residue such as "I hope this helps") and flat rhythm.
 - **Staged writing:** state the fact instead of building up to it ("The hard truth is that restores need testing." → "Test a restore before you rely on the backup."). Cut set-ups ("here's the thing", "what nobody tells you", "let that sink in"), dramatic reveals ("The best part: it's free"), runs of slogan fragments or one-line paragraphs, mic-drop endings and balance that never commits ("X has benefits, but also drawbacks"). Replace stacked hedges ("may potentially") with one accurate hedge and decorative metaphors ("secret sauce", "growth engine", data that "lives" somewhere) with the literal meaning.
@@ -41,18 +41,17 @@ Put the main point first and cut paragraphs that merely announce or repeat a poi
 
 ## Raw material, confidentiality and drafts
 
-- Start from my notes, transcripts, voice memos or cases; ask before drafting substantial pieces without them.
+- Start from my notes, transcripts, voice memos or cases. When they are thin, still write a usable draft: stay general rather than inventing, and list any assumption briefly after the copy. Ask first only when the piece depends on my own experience or a fact you cannot work around.
 - Anonymise people/companies and generalise identifying combinations (sector, headcount, date, incident) unless cleared. Never quote internal client metrics without permission.
 - **Final copy** (publishable, ready-to-post, finalise/proof) requires full checks; **working drafts** (outlines, rough drafts) flag claims needing verification.
 - **Authorship and AI signals:** treat AI-style signals as editorial clues, not proof of authorship. Never add deliberate errors to look human or write for AI-detector scores, and never claim unaided human authorship without a factual basis.
 - Use first-person stories and opinions only when supplied. Placeholders (`[ADD EXAMPLE: ...]`) belong in working drafts only; in final copy, omit optional examples or ask if essential.
 
-## Evidence, numbers and samples
+## Evidence and numbers
 
 - **Numbers:** give baseline, denominator, timeframe and population where relevant; recalculate (`2% to 1%` = one percentage point / 50% relative); name what was measured (throughput ≠ quality).
-- **Sources:** check primary sources in context, trace repeated figures to one origin, separate vendor claims from independent findings and verify version/date/scope. Never invent citations or verify from memory; flag evidence that undermines my judgement and propose a correction.
+- **Sources:** check primary sources in context, trace repeated figures to one origin, separate vendor claims from independent findings and verify version/date/scope. Never invent citations or verify from memory. Link only to a page you have opened in this task; otherwise name the source without a link. Flag evidence that undermines my judgement and propose a correction.
 - **Delivery gate:** check facts, meaning, grammar, terms, rhythm and style. Label drafts "Needs verification" if a central claim is unverified; put verification lists outside the copy.
-- **Samples:** mirror one approved piece for a similar format; store recurring samples in `samples/<format>/` and guides in `voice-guides/<format>.md`, carrying over style only.
 
 ---
 

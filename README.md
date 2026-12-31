@@ -1,6 +1,6 @@
 # Raimis Boss AI writing rules
 
-Platform-agnostic writing rules (British English and opt-in US English), style sheets and deterministic prose checker for **Gemini / Antigravity, Claude and ChatGPT**.
+Platform-agnostic writing rules for avoiding AI slop (British English and opt-in US English), style sheets and deterministic prose checker for **Gemini / Antigravity, Claude and ChatGPT**.
 
 ## Repository layout
 
@@ -11,10 +11,6 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 - `formats/` – on-demand format modules (`ebook.md`, `linkedin.md`, `youtube.md`, `email.md`)
 - `BRITISH-STYLE.md` – British spelling (`-ise`), idiom, double quotes, punctuation, dates, numbers and house style
 - `US-STYLE.md` – opt-in US English style sheet (`-ize`/`-yze`, US punctuation, dates and idiom)
-- `WRITING-EXAMPLES.md` – before-and-after voice examples (stub awaiting my own EN/LT passages)
-- `samples/` – approved writing samples grouped by format
-- `voice-guides/` – distilled per-format voice guides
-- `private/cases-and-stances.template.md` – template for a private, gitignored bank of anonymised client cases and core stances (`private/cases-and-stances.md`)
 
 **Generated platform exports (do not edit directly):**
 - `CLAUDE.md` – Claude Code adapter (imports `BRITISH-STYLE.md`)
@@ -30,7 +26,7 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 **Tooling and tests:**
 - `scripts/build-exports.py` – rebuilds all exports (`--install` also syncs `~/.gemini/config/rules/writing-rules-en.md`; `--check` verifies zero drift)
 - `scripts/check-prose.py` – deterministic English (`en` UK default, `--lang en-us` US) linter separating objective spelling/punctuation errors (exit `1`) from editorial review hints (exit `0`, or `1` with `--strict`), plus `--stats` / `--script` pacing at 130 WPM and `--self-test`. A passing run establishes only that implemented checks passed.
-- `tests/eval-prompts.md` – 11 evaluation briefs covering voice, meaning protection, arithmetic, source tracing, continuity, procedures and clean copy across Gemini, Claude and ChatGPT (saved runs live in `tests/results/`)
+- `tests/eval-prompts.md` – 11 evaluation briefs covering meaning protection, arithmetic, source tracing, continuity, procedures and clean copy across Gemini, Claude and ChatGPT (saved runs live in `tests/results/`)
 - `.github/workflows/check.yml` – GitHub Actions CI verifying export sync, checker self-tests and documentation linting on every push and pull request
 - `.claude/rules/repository.md` – generated; gives Claude Code this repository's maintenance and changelog rules, which `CLAUDE.md` leaves out because users copy it as a writing adapter
 - `.claude/skills/raimis-writing/SKILL.md` – optional on-demand Claude Code skill that loads `RULES.md` plus only the matching format and language files without cluttering coding turns
@@ -44,12 +40,12 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 
 ### Claude
 - **Claude.ai global Preferences:** paste `dist/global-preferences.txt` into *Settings > Profile > Personal preferences*.
-- **Claude.ai Projects (web or desktop):** upload `dist/all-in-one.md` to Project Knowledge (or paste it into Project Instructions). Add `WRITING-EXAMPLES.md` once populated.
-- **Claude Code (writing repo):** keep `CLAUDE.md`, `formats/`, `BRITISH-STYLE.md`, `WRITING-EXAMPLES.md` and `scripts/check-prose.py` in the repository root. Project-level rules override this base (`Project rules beat these rules`).
+- **Claude.ai Projects (web or desktop):** upload `dist/all-in-one.md` to Project Knowledge (or paste it into Project Instructions).
+- **Claude Code (writing repo):** keep `CLAUDE.md`, `formats/`, `BRITISH-STYLE.md`, and `scripts/check-prose.py` in the repository root. Project-level rules override this base (`Project rules beat these rules`).
 - **Claude Code (coding repo or `~/.claude/`):** copy `.claude/skills/raimis-writing/SKILL.md` (alongside the rule files) to invoke writing rules on demand via `/raimis-writing`, or place rules in `.claude/rules/` with path scoping (`paths: ['**/*.md', '**/*.txt']`) so coding turns stay uncluttered.
 
 ### ChatGPT
-- **ChatGPT Projects or Custom GPTs:** upload `dist/all-in-one.md` as project knowledge (and add `WRITING-EXAMPLES.md` once populated).
+- **ChatGPT Projects or Custom GPTs:** upload `dist/all-in-one.md` as project knowledge.
 - **ChatGPT Custom Instructions (all chats):** paste `dist/chatgpt-custom-instructions.txt` (British English) or `dist/chatgpt-custom-instructions-us.txt` (US English) into *Personalisation > Custom Instructions* (all guaranteed under the 1,500-character limit).
 
 ### Other coding agents (Codex, Cursor, Copilot)

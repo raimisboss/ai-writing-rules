@@ -7,6 +7,7 @@ All notable user-visible changes to this project are recorded here. The format f
 No version has been tagged yet. The first tag (for example `v1.0.0`) will move these entries into a release.
 
 ### Removed
+- The voice-example files: `WRITING-EXAMPLES.md`, `samples/`, `voice-guides/` and the private cases template. The rules are for avoiding AI slop, not imitating a writer.
 - Lithuanian: the style sheet, the three Lithuanian exports, `--lang lt` and the Lithuanian test briefs. They remain in the Git history.
 
 ### Added
@@ -26,6 +27,7 @@ No version has been tagged yet. The first tag (for example `v1.0.0`) will move t
 - The checker now catches expressions that the rules already listed but it missed ("pivotal", "testament", "underscore", "foster", "transformative", "a double-edged sword", "I hope this helps"), their plurals and verb forms, and "it’s worth noting" with a curly apostrophe.
 
 ### Changed
+- Rewrites must keep every claim, count and strength and add no detail; thin requests get a usable draft with assumptions listed; links only to pages that were opened (31 December 2026).
 - The checker flags "table", "practice" and "program" only where the wrong sense or spelling is likely, instead of every use (27 December 2026).
 - Writing rules now cover elegant variation (repeat the precise term), accurate tense and aspect, authorship and AI-detector integrity, and more flagged words and shapes (merged from the older Writing Skill v2.0, 20 December 2026).
 - Code is under the standard MIT `LICENSE`; CC BY 4.0 terms for the documents moved to `LICENSE-DOCS.md`.

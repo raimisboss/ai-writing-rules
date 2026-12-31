@@ -18,8 +18,7 @@ Use this skill whenever brainstorming, drafting, rewriting, proofreading, editin
    - Emails, comments or sales pages → `formats/email.md`
 3. **Load only the matching language style sheet:**
    - English → `BRITISH-STYLE.md`
-4. **Use real voice samples when present:** check `WRITING-EXAMPLES.md`, `samples/<format>/`, `voice-guides/<format>.md` and any local private `private/cases-and-stances.md`. Never treat stub/placeholder text as Raimis's voice.
-5. **Run deterministic checks on final drafts when a shell is available:**
+4. **Run deterministic checks on final drafts when a shell is available:**
    - English: `python3 scripts/check-prose.py --stats <file>` (or `--script` for video scripts)
    - Assess any `[review]` or `[quote-review]` hints in context; a passing lint run establishes only that implemented checks passed.
-6. **Protect canonical rules from drift:** never edit `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md` or `US-STYLE.md` without explicit approval; propose suggested rule updates separately.
+5. **Protect canonical rules from drift:** never edit `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md` or `US-STYLE.md` without explicit approval; propose suggested rule updates separately.

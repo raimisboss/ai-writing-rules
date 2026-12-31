@@ -4,6 +4,9 @@ All notable user-visible changes to this project are recorded here. The format f
 
 ## [Unreleased]
 
+### Added
+- `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
+
 ## [1.0.0] - 2026-12-31
 
 First release: English writing rules (British, with opt-in US) for avoiding AI slop, their platform exports and the prose checker. Lithuanian and the voice-example files, listed under Added and Removed below, were in the repository before this release and are not part of it.

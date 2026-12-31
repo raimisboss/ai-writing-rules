@@ -343,19 +343,32 @@ PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bnavigat(?:e|es|ed|ing)\b", re.I), "review", "check 'navigate' – avoid metaphorical use"),
     (re.compile(r"(?:^\s*|(?<=[.!?]\s))(?:Furthermore|Additionally|Moreover|Ultimately),", re.I), "review", "mechanical transition opener"),
     (re.compile(r"\b(?:experts say|experts argue|studies show|many organisations find|many organizations find|critics argue)\b", re.I), "review", "vague authority – name the source or state the claim directly"),
-    (re.compile(r"\bnot\s+[^.,;:\n]{2,40},\s+but\b", re.I), "review", "possible 'not X, but Y' AI framing"),
+    (re.compile(r"\bnot\s+(?!only\b)[^.,;:\n]{2,40},\s+but\b", re.I), "review", "possible 'not X, but Y' AI framing"),
     (re.compile(r"\b(?:it|this)(?:['’]s| is) not (?:an?|about|just)\b[^.;:\n]{1,60}[.;,–]\s+(?:it|this)(?:['’]s| is)\b", re.I), "review", "possible 'It's not X. It's Y.' AI framing"),
     (
         re.compile(
             r"\b(?:here(?:['’]s| is) the (?:thing|deal)|the (?:hard |uncomfortable )?truth is|the reality is|"
             r"what (?:nobody|no one) tells you|what most people (?:miss|get wrong)|you might be wondering|"
             r"this is where it gets interesting|this changes everything|let that sink in|read that again)\b"
+            r"|\bhere(?:['’]s| is) (?:the problem|what (?:it|this) taught me)\b"
+            r"|\bthat(?:['’]s| is) where (?:we|I) come in\b|\blet(?:['’]s| us) (?:get into it|dive in(?:to)?)\b"
             r"|\bthe best part(?::| is\b)",
             re.I,
         ),
         "review",
         "staged set-up – start with the fact itself",
     ),
+    (
+        re.compile(
+            r"\bI(?:['’]d| would) love to hear (?:it\b|yours\b|your (?:thoughts|story|take)\b|what you think\b)"
+            r"|\bwhat(?:['’]s| is) your take\?|\b(?:drop (?:it|them|yours)|let (?:me|us) know) in the comments\b"
+            r"|\U0001F447",
+            re.I,
+        ),
+        "review",
+        "engagement bait – end on the decision or next step",
+    ),
+    (re.compile(r"\bno (?:hype|fluff|jargon)\b[^.!?\n]{0,30}\bjust\b", re.I), "review", "stock sales line – say what the reader gets"),
     (re.compile(r"\b(?:may|might|could|can) (?:potentially|possibly|perhaps)\b", re.I), "review", "stacked hedge – one is enough if the doubt is real"),
     (re.compile(r"\b(?:secret sauce|silver bullet|holy grail|growth engine)\b", re.I), "review", "decorative metaphor – say what happens"),
     (re.compile(r"\b(?:data|files|documents|records) (?:(?:lives?|sits?)(?=\s+(?:in|on|at|within|inside|across)\b)|(?:lives|sits)(?=\s*(?:[.,;:?!]|$)))", re.I), "review", "decorative metaphor – usually 'is stored'"),
@@ -860,11 +873,43 @@ def run_self_test() -> int:
     _, revs_m, _ = check_text("Costs rose. Moreover, staff left.\n", "opener.md", lang="en")
     assert len(revs_m) == 1 and "transition opener" in revs_m[0], f"Expected opener hint, got {revs_m}"
 
+    # 17. Social and sales set-ups and engagement bait found in drafts written without the rules
+    for fragment, samples in {
+        "staged set-up": (
+            "But here's the problem.",
+            "My project failed. Here's what it taught me.",
+            "That's where we come in.",
+            "Let's get into it.",
+            "Let’s dive in.",
+        ),
+        "engagement bait": (
+            "When did you last test your backup? \U0001F447",
+            "I'd love to hear it.",
+            "I would love to hear your thoughts.",
+            "What's your take?",
+            "Let me know in the comments.",
+            "Drop yours in the comments.",
+        ),
+        "stock sales line": ("No hype and no jargon, just practical help.",),
+    }.items():
+        for sample in samples:
+            _, revs_s, _ = check_text(sample + "\n", "social.md", lang="en")
+            assert len(revs_s) == 1 and fragment in revs_s[0], f"Expected one {fragment!r} hint for {sample!r}, got {revs_s}"
+    for sample in (
+        "The job is not only to approve the request, but to record it.",
+        "I would love to hear from you before Friday.",
+        "Here's the report you asked for.",
+        "Let's get the backup restored.",
+        "We found no jargon in the contract.",
+    ):
+        errs_c, revs_c, _ = check_text(sample + "\n", "near-miss.md", lang="en")
+        assert not errs_c and not revs_c, f"Expected clean pass for {sample!r}, got {errs_c} {revs_c}"
+
     # One word must not produce two hints
     _, revs_dup, _ = check_text("The failure exposed a fault, underscoring the risk.\n", "dup.md", lang="en")
     assert len(revs_dup) == 1, f"Expected one hint for one word, got {revs_dup}"
 
-    print("SELF-TEST OK: all 16 check groups passed (EN UK + EN US + LT VLKK + pacing).")
+    print("SELF-TEST OK: all 17 check groups passed (EN UK + EN US + LT VLKK + pacing).")
     return 0
 
 

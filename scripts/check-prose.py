@@ -341,7 +341,7 @@ PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
         "flagged expression – review in context (keep precise uses such as 'financial leverage')",
     ),
     (re.compile(r"\bnavigat(?:e|es|ed|ing)\b", re.I), "review", "check 'navigate' – avoid metaphorical use"),
-    (re.compile(r"^\s*(?:Furthermore|Additionally|Moreover|Ultimately),", re.I), "review", "mechanical transition opener"),
+    (re.compile(r"(?:^\s*|(?<=[.!?]\s))(?:Furthermore|Additionally|Moreover|Ultimately),", re.I), "review", "mechanical transition opener"),
     (re.compile(r"\b(?:experts say|experts argue|studies show|many organisations find|many organizations find|critics argue)\b", re.I), "review", "vague authority – name the source or state the claim directly"),
     (re.compile(r"\bnot\s+[^.,;:\n]{2,40},\s+but\b", re.I), "review", "possible 'not X, but Y' AI framing"),
     (re.compile(r"\b(?:it|this)(?:['’]s| is) not (?:an?|about|just)\b[^.;:\n]{1,60}[.;,–]\s+(?:it|this)(?:['’]s| is)\b", re.I), "review", "possible 'It's not X. It's Y.' AI framing"),
@@ -382,7 +382,7 @@ PATTERNS_EN_SHARED: list[tuple[re.Pattern[str], str, str]] = [
 # Objective mechanical errors vs editorial suggestions (British English)
 PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\b(?:e\.g\.|i\.e\.|Mr\.|Dr\.|U\.K\.|U\.S\.)", re.I), "error", "full stop in abbreviation (drop dots, or write 'for example'/'that is')"),
-    (re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b"), "error", "US date format (use '11 December 2026')"),
+    (re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?,\s+\d{4}\b"), "error", "US date format (use '11 December 2026')"),
     (re.compile(r"\bcell phones?\b", re.I), "review", "US idiom 'cell phone' – prefer British 'mobile'"),
     (re.compile(r"\b(?:to|will|should|could|may|might|must|would|we|they)\s+table\s+(?:the|an?|this|that|it|any)\b|\btabl(?:ed|ing)\b", re.I), "review", "'table' as a verb is ambiguous between UK and US English (use 'raise' or 'postpone')"),
     (re.compile(r"\b(?:(?<!theory )to|will|should|could|can|may|might|must|would|we|you|they)\s+practice\s+\w", re.I), "review", "verb in UK English is 'practise'; 'practice' is noun only"),
@@ -393,7 +393,7 @@ PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
 
 # Objective mechanical errors vs editorial suggestions (US English)
 PATTERNS_EN_US: list[tuple[re.Pattern[str], str, str]] = [
-    (re.compile(r"\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b"), "error", "UK date format (use 'December 11, 2026')"),
+    (re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b"), "error", "UK date format (use 'December 11, 2026')"),
     (re.compile(r"\butiliz(?:e|ed|ing)\b", re.I), "review", "prefer plain English 'use' unless context requires it"),
     *PATTERNS_EN_SHARED,
 ]
@@ -430,6 +430,7 @@ PATTERNS_LT: list[tuple[re.Pattern[str], str, str]] = [
 IZE_RE = re.compile(r"\b([A-Za-z]+(?:ize|ized|izing|ization|izations|yze|yzed|yzing))\b", re.I)
 WORD_RE = re.compile(r"\b([A-Za-z]+)\b")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->")
 URL_RE = re.compile(r"https?://\S+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 LT_ABBREV_DOT_RE = re.compile(r"\b(m|d|val|min|pvz|t|y|mln|tūkst|Nr|str|p)\.(?=\s)", re.I)
@@ -457,10 +458,43 @@ def inside_spans(start: int, end: int, spans: list[tuple[int, int]]) -> bool:
     return any(s <= start and end <= e for s, e in spans)
 
 
+def blank_non_prose_blocks(text: str) -> list[str]:
+    """Return the lines with fenced code and HTML comments blanked, keeping line numbers."""
+    lines = text.splitlines()
+    out: list[str] = []
+    fence = ""
+    in_comment = False
+    for idx, line in enumerate(lines):
+        if in_comment:
+            end = line.find("-->")
+            if end < 0:
+                out.append("")
+                continue
+            line = line[end + 3 :]
+            in_comment = False
+        stripped = line.strip()
+        if fence:
+            if stripped.startswith(fence):
+                fence = ""
+            out.append("")
+            continue
+        if stripped.startswith(("```", "~~~")):
+            fence = stripped[:3]
+            out.append("")
+            continue
+        line = HTML_COMMENT_RE.sub("", INLINE_CODE_RE.sub("", line))
+        start = line.find("<!--")
+        # An unclosed marker hides nothing, so a stray '<!--' cannot switch the checker off
+        if start >= 0 and any("-->" in later for later in lines[idx + 1 :]):
+            line = line[:start]
+            in_comment = True
+        out.append(line)
+    return out
+
+
 def extract_prose_paragraphs(text: str) -> list[tuple[int, str]]:
     """Return (start_line, paragraph_text) for running prose paragraphs."""
     paragraphs: list[tuple[int, str]] = []
-    in_fence = False
     buf: list[str] = []
     start_line = 1
 
@@ -469,14 +503,8 @@ def extract_prose_paragraphs(text: str) -> list[tuple[int, str]]:
             paragraphs.append((start_line, " ".join(buf)))
             buf.clear()
 
-    for idx, raw_line in enumerate(text.splitlines(), start=1):
+    for idx, raw_line in enumerate(blank_non_prose_blocks(text), start=1):
         stripped = raw_line.strip()
-        if stripped.startswith("```"):
-            flush()
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
         if (
             not stripped
             or stripped.startswith("#")
@@ -570,7 +598,6 @@ def check_text(
 ) -> tuple[list[str], list[str], dict[str, object]]:
     errors: list[str] = []
     reviews: list[str] = []
-    in_fence = False
 
     def record(severity: str, is_quoted: bool, line_no: int, message: str) -> None:
         if is_quoted:
@@ -580,14 +607,8 @@ def check_text(
         else:
             reviews.append(f"{filename}:{line_no}: [review] {message}")
 
-    for idx, raw_line in enumerate(text.splitlines(), start=1):
+    for idx, raw_line in enumerate(blank_non_prose_blocks(text), start=1):
         stripped = raw_line.strip()
-        if stripped.startswith("```"):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
-
         is_blockquote = stripped.startswith(">")
         line = strip_non_prose(raw_line)
         quoted_spans = (
@@ -825,11 +846,25 @@ def run_self_test() -> int:
         errs_c, revs_c, _ = check_text(sample + "\n", "near-miss.md", lang="en")
         assert not errs_c and not revs_c, f"Expected clean pass for {sample!r}, got {errs_c} {revs_c}"
 
+    # 15. '~~~' fences and HTML comments are not prose; line numbers and nearby prose still count
+    for hidden in ("~~~\norganize\n~~~\n", "```\n~~~\norganize\n```\n", "<!-- organize -->\n", "<!--\norganize\n-->\n"):
+        errs_x, revs_x, _ = check_text(hidden, "hidden.md", lang="en")
+        assert not errs_x and not revs_x, f"Expected {hidden!r} to be skipped, got {errs_x} {revs_x}"
+    errs_x, _, _ = check_text("<!-- note --> organize\nUse `<!--` then organize.\n<!-- unclosed\norganize\n", "seen.md", lang="en")
+    assert [e.split(":")[1] for e in errs_x] == ["1", "2", "4"], f"Expected errors on lines 1, 2 and 4, got {errs_x}"
+
+    # 16. Ordinal dates fail; a mechanical opener is caught after a full stop as well
+    for lang, sample in (("en", "We met on December 3rd, 2026."), ("en-us", "We met on 3rd December 2026.")):
+        errs_d, _, _ = check_text(sample + "\n", "date.md", lang=lang)
+        assert len(errs_d) == 1 and "date format" in errs_d[0], f"Expected date error for {sample!r}, got {errs_d}"
+    _, revs_m, _ = check_text("Costs rose. Moreover, staff left.\n", "opener.md", lang="en")
+    assert len(revs_m) == 1 and "transition opener" in revs_m[0], f"Expected opener hint, got {revs_m}"
+
     # One word must not produce two hints
     _, revs_dup, _ = check_text("The failure exposed a fault, underscoring the risk.\n", "dup.md", lang="en")
     assert len(revs_dup) == 1, f"Expected one hint for one word, got {revs_dup}"
 
-    print("SELF-TEST OK: all 14 check groups passed (EN UK + EN US + LT VLKK + pacing).")
+    print("SELF-TEST OK: all 16 check groups passed (EN UK + EN US + LT VLKK + pacing).")
     return 0
 
 

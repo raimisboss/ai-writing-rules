@@ -24,4 +24,4 @@ Use this skill whenever brainstorming, drafting, rewriting, proofreading, editin
    - English: `python3 scripts/check-prose.py --stats <file>` (or `--script` for video scripts)
    - Lithuanian: `python3 scripts/check-prose.py --lang lt --stats <file>`
    - Assess any `[review]` or `[quote-review]` hints in context; a passing lint run establishes only that implemented checks passed.
-6. **Protect canonical rules from drift:** never edit `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md` or `LITHUANIAN-STYLE.md` without explicit approval; propose suggested rule updates separately.
+6. **Protect canonical rules from drift:** never edit `RULES.md`, `formats/*.md`, `BRITISH-STYLE.md`, `US-STYLE.md` or `LITHUANIAN-STYLE.md` without explicit approval; propose suggested rule updates separately.

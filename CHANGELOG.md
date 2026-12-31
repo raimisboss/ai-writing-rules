@@ -11,9 +11,13 @@ No version has been tagged yet. The first tag (for example `v1.0.0`) will move t
 - Opt-in US English style sheet, `--lang en-us` checker mode and US exports.
 - `--json` output for `check-prose.py`, for CI and AI agents.
 - Rules on staged writing, a portability test and weighing clusters of flagged expressions, plus matching LinkedIn, comment and sales-page guidance. The ideas are adapted from FeedHive's [AI Slop Detector](https://github.com/FeedHive/ai-slop-detector) (MIT); the wording is our own (27 December 2026).
+- Short staged-writing and portability rules in the three compact ChatGPT versions. Copy the text into ChatGPT again to get them.
 - Checker hints for staged set-ups, "It's not X. It's Y.", stacked hedges, decorative metaphors, stock LinkedIn lines and chatbot residue (English only).
 
 ### Fixed
+- The checker no longer reads `~~~` code blocks or HTML comments as prose.
+- The checker catches dates with ordinals ("December 3rd, 2026") and "Moreover,"-style openers after a full stop.
+- The maintenance notes and generated-file headers now list `US-STYLE.md`.
 - The checker now catches expressions that the rules already listed but it missed ("pivotal", "testament", "underscore", "foster", "transformative", "a double-edged sword", "I hope this helps"), their plurals and verb forms, and "it’s worth noting" with a curly apostrophe.
 
 ### Changed

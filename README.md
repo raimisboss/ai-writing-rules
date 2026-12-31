@@ -28,6 +28,7 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 **Tooling and tests:**
 - `scripts/build-exports.py` – rebuilds all exports (`--install` also syncs `~/.gemini/config/rules/writing-rules-en.md`; `--check` verifies zero drift)
 - `scripts/check-prose.py` – deterministic English (`en` UK default, `--lang en-us` US) linter separating objective spelling/punctuation errors (exit `1`) from editorial review hints (exit `0`, or `1` with `--strict`), plus `--stats` / `--script` pacing at 130 WPM and `--self-test`. A passing run establishes only that implemented checks passed.
+- `prompts/check-invented-details.md` – optional second-model pass that removes details your request did not give
 - `tests/eval-prompts.md` – 11 evaluation briefs covering meaning protection, arithmetic, source tracing, continuity, procedures and clean copy across Gemini, Claude and ChatGPT (saved runs live in `tests/results/`)
 - `.github/workflows/check.yml` – GitHub Actions CI verifying export sync, checker self-tests and documentation linting on every push and pull request
 - `.claude/rules/repository.md` – generated; gives Claude Code this repository's maintenance and changelog rules, which `CLAUDE.md` leaves out because users copy it as a writing adapter

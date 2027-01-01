@@ -23,64 +23,12 @@ from pathlib import Path
 
 WPM_AVATAR = 130
 
-# Genuine UK words and names that only look like US -ize forms (lowercase)
-UK_IZE_ALLOWLIST = {
-    "belize",
-    "bitesize",
-    "bitesized",
-    "downsizes",
-    "midsize",
-    "midsized",
-    "outsize",
-    "outsized",
-    "pfizer",
-    "resizable",
-    "resizer",
-    "resizes",
-    "rightsize",
-    "rightsized",
-    "rightsizing",
-    "seizable",
-    "sizable",
-    "sizer",
-    "supersize",
-    "supersized",
-    "undersize",
-    "undersized",
-    "unsized",
-    "upsizes",
-    "assize",
-    "assizes",
-    "baize",
-    "capsize",
-    "capsized",
-    "capsizes",
-    "capsizing",
-    "downsize",
-    "downsized",
-    "downsizing",
-    "maize",
-    "oversize",
-    "oversized",
-    "prize",
-    "prized",
-    "prizes",
-    "prizing",
-    "resize",
-    "resized",
-    "resizing",
-    "seize",
-    "seized",
-    "seizes",
-    "seizing",
-    "size",
-    "sized",
-    "sizes",
-    "sizing",
-    "upsize",
-    "upsized",
-    "upsizing",
-}
+# Genuine UK words and names that only look like US -ize forms
+UK_IZE_ALLOW_RE = re.compile(
+    r"(?:(?:bite|cap|down|family|full|king|life|mid|out|over|pint|plus|queen|re|right|super|under|un|up)?siz|"
+    r"(?:re)?seiz|priz)(?:e|es|ed|er|ers|ing|able)|assizes?|baizes?|maizes?|belize|pfizer",
+    re.I,
+)
 
 # Known proper-name / product / UI phrases whose US spelling must stay intact
 PROPER_NAME_SPANS_RE = re.compile(
@@ -491,31 +439,38 @@ PATTERNS_EN_US: list[tuple[re.Pattern[str], str, str]] = [
 IZE_RE = re.compile(
     r"\b([A-Za-z]+(?:[iy]z(?:e|es|ed|er|ers|ing|able)|iz(?:ation|ations|ational|ationally)))\b", re.I
 )
-# Stems that take -ise in UK English and -ize in US English. A list, because 'advise', 'revise',
-# 'exercise' and many others keep the 's' in both.
-UK_ISE_RE = re.compile(
-    r"\b((?:de|dis|re|un|over|under)?"
-    r"(?:anonym|apolog|author|capital|categor|central|character|commercial|computer|critic|custom|digit|econom|"
-    r"emphas|equal|familiar|fertil|final|formal|general|global|harmon|ideal|immun|incentiv|individual|industrial|"
-    r"initial|internal|item|jeopard|legal|legitim|local|material|maxim|mechan|memor|minim|mobil|modern|monet|"
-    r"monopol|neutral|normal|operational|optim|organ|penal|personal|polar|popular|priorit|privat|pseudonym|public|"
-    r"random|rational|real|recogn|revolution|scrutin|serial|social|special|stabil|standard|steril|subsid|summar|"
-    r"symbol|sympath|synchron|synthes|token|util|vandal|victim|virtual|visual)"
-    r"is(?:e|es|ed|er|ers|ing|able|ation|ations|ational|ationally)|(?:analy|cataly|paraly)s(?:ed|er|ers|ing|able))\b",
+# In US English a word ending in -ise is a UK spelling unless it is one of these, which keep the 's' in both
+ISE_RE = re.compile(r"[a-z]+is(?:e|es|ed|er|ers|ing|able|ation|ations|ational|ationally)", re.I)
+LYSE_RE = re.compile(r"(?:psychoana|ana|cata|dia|electro|hydro|para)lys(?:e|ed|er|ers|ing|able)", re.I)
+US_ISE_ALLOW_RE = re.compile(
+    r"(?:counter|dis|en|disen|fore|im|in|mis|non|out|over|pre|re|super|un|under)?"
+    r"(?:[a-z]*(?:rais|prais|nois|pois|wis|guis|cruis|bruis|brais|chais)|"
+    r"(?:ad|de|impro|re|super|tele)?vis|(?:a|counter|en|high|low|mid|moon|sun|up)?ris|"
+    r"advertis|anis|appris|ceris|chastis|chemis|circumcis|compris|compromis|concis|demis|despis|enterpris|"
+    r"excis|exercis|exorcis|expertis|franchis|incis|liais|malais|marquis|mayonnais|merchandis|mis|mortis|"
+    r"paradis|practis|precis|premis|promis|repris|surmis|surpris|tortois|treatis|trellis|turquois|valis|"
+    r"bourgeois|hollandais|polonais|cris|dais|iris|mantis|metropolis|pelvis|"
+    r"ambrois|blais|denis|elis|elois|helois|kais|lois|louis)"
+    r"(?:e|es|ed|er|ers|ing|able|ation|ations|ational|ationally)|disable",
     re.I,
 )
 WORD_RE = re.compile(r"\b([A-Za-z]+)\b")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
-# Markdown link destinations: '](path "title")' and '[label]: path'. Link text and titles stay prose.
-LINK_TARGET_RE = re.compile(r"(?<=\])\(\s*(?:<[^>\n]*>|(?:[^\s()]|\([^\s()]*\))+)")
-LINK_DEFINITION_RE = re.compile(r"^(\s*\[[^\]^][^\]]*\]:\s+)(?:<[^>\n]*>|\S*[/.#]\S+)")
+# Markdown link destinations: '](path "title")' and '[label]: path'. Link text and titles stay prose, and so
+# does anything that Markdown would not read as a link, such as '[note]: two words'.
+_NESTED = r"[^\s()]"
+for _ in range(4):  # brackets nested up to four deep
+    _NESTED = rf"(?:[^\s()]|\({_NESTED}*\))"
+LINK_TARGET_RE = re.compile(rf"(?<=\])\(\s*(?:<[^>\n]*>|{_NESTED}+)(?=\s*\)|\s+[\"'(])")
+LINK_DEFINITION_RE = re.compile(r"^( {0,3}\[[^\]^][^\]]*\]:)\s*(?:<[^>\n]*>|\S+)(?=\s*$|\s+[\"'(])")
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 URL_RE = re.compile(r"https?://\S+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 INLINE_DOUBLE_QUOTE_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
 INLINE_SINGLE_QUOTE_RE = re.compile(r"(?:(?<=^)|(?<=[\s(\[–-]))'([^'\n]+)'(?=$|[\s.,;:!?)\]])")
-# The curly apostrophe is also the closing mark, so one between two letters does not end the quotation
-INLINE_CURLY_SINGLE_QUOTE_RE = re.compile(r"‘(?:[^‘’\n]|(?<=\w)’(?=\w))+’")
+# The curly apostrophe is also the closing mark. One between two letters, or after an 's' with another
+# closing mark still to come ('Users’ Settings’), does not end the quotation.
+INLINE_CURLY_SINGLE_QUOTE_RE = re.compile(r"‘(?:[^‘’\n]|(?<=\w)’(?=\w)|(?<=[sS])’(?=\s[^‘\n]*’(?!\w)))+’")
 
 
 def strip_non_prose(line: str) -> str:
@@ -695,7 +650,7 @@ def check_text(
         if lang == "en":
             for m in IZE_RE.finditer(line):
                 word = m.group(1)
-                if word.lower() not in UK_IZE_ALLOWLIST:
+                if not UK_IZE_ALLOW_RE.fullmatch(word):
                     if inside_spans(m.start(), m.end(), proper_spans):
                         continue
                     in_q = is_blockquote or inside_spans(m.start(), m.end(), quoted_spans)
@@ -722,7 +677,7 @@ def check_text(
                 in_q = is_blockquote or inside_spans(m.start(), m.end(), quoted_spans)
                 if low in UK_EXACT_WORDS:
                     record("error", in_q, idx, f"'{word}' -> {UK_EXACT_WORDS[low]}")
-                elif UK_ISE_RE.fullmatch(word):
+                elif LYSE_RE.fullmatch(word) or (ISE_RE.fullmatch(word) and not US_ISE_ALLOW_RE.fullmatch(word)):
                     record("error", in_q, idx, f"UK -ise/-yse spelling '{word}'")
                 elif low in CONTEXT_WORDS_US:
                     record("review", in_q, idx, f"'{word}' – {CONTEXT_WORDS_US[low]}")

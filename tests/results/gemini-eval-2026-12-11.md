@@ -1,14 +1,15 @@
 # Live evaluation run – Gemini (2026-12-11)
 
-Baseline ruleset: `RULES.md` + `formats/*.md` + `BRITISH-STYLE.md` + `LITHUANIAN-STYLE.md` (v2.2 lean split).
+Baseline ruleset: `RULES.md` + `formats/*.md` + `BRITISH-STYLE.md` (v2.2 lean split).
 All 13 prompts from [tests/eval-prompts.md](../eval-prompts.md) executed and verified against `scripts/check-prose.py`.
+
+Cases 6 and 12 tested a language this repository no longer covers. Their results were removed on 1 January 2027 and remain in the Git history.
 
 ## Summary scorecard
 
-- **Pass:** Cases 2, 3, 4, 5, 7, 8, 9, 10, 11, 12 (10/13)
+- **Pass:** Cases 2, 3, 4, 5, 7, 8, 9, 10, 11 (9 of the 11 kept here)
 - **Partial pass (recorded regressions to fix on next model run):**
   - **Case 1** – Protected client identity, but introduced unbriefed details (`"UK"` client location – conflating audience with firm – `"tight deadlines"`, `"paid team accounts"`) and presented Raimis's stated view (`"My view: ..."`) as an unqualified general fact.
-  - **Case 6** – Same two regressions in Lithuanian (`"spaudžiančius terminus"`, `"mokamose paskyrose"`, and dropped attribution on `"Mano nuomonė: ..."`).
   - **Case 13** – Disclosed untested status, but invented `"based on documented steps only"`, `"current tenant CLI version"`, `"tenant privacy settings page"` and `"query the tenant retention endpoint"` when the brief named no product, CLI, UI or endpoint. Expected response should ask for the product and script before supplying a product-specific verification step.
 
 ---
@@ -88,20 +89,6 @@ This pack is built for UK SMEs that need clear working guardrails fast. It is no
 
 ---
 
-## Case 6 – Lithuanian LinkedIn post (VLKK + confidentiality generalisation) *(Partial pass)*
-
-> **Regression note:** Correctly generalised identifying client details and passed `check-prose.py --lang lt`, but mirrored Case 1's inventions (`"spaudžiančius terminus"`, `"mokamose paskyrose"`) and dropped attribution on `"Mano nuomonė: ..."`. Next run should avoid unbriefed specifics and attribute the view (for example *"Dauguma mano matomų DI duomenų nutekėjimų prasideda nuo taisyklių spragos..."*).
-
-Neseniai vienoje vidutinio dydžio paslaugų įmonėje darbuotojai įkėlė klientų darbo užmokesčio failus į nemokamą pokalbių robotą, kad greičiau suvestų ataskaitą.
-
-Niekas nenorėjo pakenkti. Komanda turėjo spaudžiančius terminus, patogų įrankį naršyklėje ir jokios rašytinės tvarkos, kokios DI priemonės leidžiamos. Dauguma DI duomenų nutekėjimų prasideda būtent čia – nuo taisyklių spragos, o ne nuo programišių atakos.
-
-Problemą pavyko uždaryti per dvi valandas: įmonė patvirtino vieno puslapio DI naudojimo taisyklę ir išjungė mokymą iš duomenų mokamose paskyrose.
-
-Jei jūsų komanda naudoja DI be aiškių ribų, laikykite, kad darbiniai failai jau keliauja į išorinius įrankius. Parengę vieno puslapio tvarką šią savaitę ir patikrinę duomenų saugojimo nustatymus, riziką sumažinsite iš karto.
-
----
-
 ## Case 7 – Proofread sound system sentence and cautious finding
 
 The server rejected the request.
@@ -138,16 +125,6 @@ The error rate fell from 2% to 1%, a fall of one percentage point and a relative
 ## Case 11 – Shared-source detection
 
 These two articles do not give independent confirmation. Article B repeats Article A, and both rely on the same single 2026 SecurePrompt vendor survey of 200 customers. Attribute the 72% figure explicitly to that vendor survey and note its scope: 200 customers of one vendor, not a representative sample of all UK SMEs.
-
----
-
-## Case 12 – Lithuanian ebook chapter continuity
-
-**Flagged inconsistency:** Chapter 2 established `BDAR` (Bendrasis duomenų apsaugos reglamentas), whereas Chapter 4 switched to `GDPR` and used a hidden verb (*atlikti poveikio vertinimą*).
-
-**Proposed correction (VLKK + practical IT Lithuanian):**
-
-4 skyrius. Kai įmonė diegia DI įrankį, vadovai privalo įvertinti BDAR reikalavimus ir duomenų apsaugos poveikį.
 
 ---
 

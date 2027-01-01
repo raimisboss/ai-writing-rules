@@ -81,6 +81,9 @@ python3 scripts/check-prose.py --script path/to/script.md
 
 # Run the prose checker self-test
 python3 scripts/check-prose.py --self-test
+
+# Run the checker, builder and installer tests
+python3 -m unittest discover -s tests
 ```
 
 ## Licence

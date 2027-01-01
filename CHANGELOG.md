@@ -6,6 +6,14 @@ All notable user-visible changes to this project are recorded here. The format f
 
 ### Added
 - `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
+- `tests/test_scripts.py`, tests for the checker, the export builder and the installer, run on every pull request (1 January 2027).
+
+### Fixed
+- The checker catches more US spellings in British text ("organizes", "analyzes", "organizer", "colorful") and more British ones in US text ("recognises", "modernise", "optimise").
+- The checker no longer rejects "Belize", "outsized" and similar words, labels in curly single quotes, link targets such as `color-guide.md` or, in US text, "analyses" and "dialogue".
+- `build-exports.py` stops and writes nothing when a reworded source would leave an export with the wrong language or a broken link.
+- `build-exports.py --install` removes or replaces only rule files it wrote itself.
+- `check-prose.py --self-test` refuses to run under `python -O`, where it could not fail.
 
 ## [1.0.0] - 2026-12-31
 

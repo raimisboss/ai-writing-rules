@@ -23,8 +23,32 @@ from pathlib import Path
 
 WPM_AVATAR = 130
 
-# Genuine UK words ending in -ize / -ized / -izing (lowercase)
+# Genuine UK words and names that only look like US -ize forms (lowercase)
 UK_IZE_ALLOWLIST = {
+    "belize",
+    "bitesize",
+    "bitesized",
+    "downsizes",
+    "midsize",
+    "midsized",
+    "outsize",
+    "outsized",
+    "pfizer",
+    "resizable",
+    "resizer",
+    "resizes",
+    "rightsize",
+    "rightsized",
+    "rightsizing",
+    "seizable",
+    "sizable",
+    "sizer",
+    "supersize",
+    "supersized",
+    "undersize",
+    "undersized",
+    "unsized",
+    "upsizes",
     "assize",
     "assizes",
     "baize",
@@ -173,7 +197,6 @@ UK_EXACT_WORDS = {
     "anaesthetics": "anesthetics",
     "analyse": "analyze",
     "analysed": "analyzed",
-    "analyses": "analyzes",
     "analysing": "analyzing",
     "anonymise": "anonymize",
     "anonymised": "anonymized",
@@ -206,7 +229,6 @@ UK_EXACT_WORDS = {
     "customising": "customizing",
     "defence": "defense",
     "defences": "defenses",
-    "dialogue": "dialog",
     "enrol": "enroll",
     "enrolment": "enrollment",
     "favour": "favor",
@@ -306,6 +328,62 @@ UK_EXACT_WORDS = {
     "travelling": "traveling",
     "tyre": "tire",
     "tyres": "tires",
+}
+
+# Further UK/US pairs, used in both directions
+UK_US_PAIRS = {
+    "armour": "armor",
+    "behaviourally": "behaviorally",
+    "cataloguing": "cataloging",
+    "centimetre": "centimeter",
+    "centimetres": "centimeters",
+    "centring": "centering",
+    "colourful": "colorful",
+    "colourless": "colorless",
+    "counselled": "counseled",
+    "counselling": "counseling",
+    "counsellor": "counselor",
+    "counsellors": "counselors",
+    "defenceless": "defenseless",
+    "endeavour": "endeavor",
+    "endeavours": "endeavors",
+    "enrols": "enrolls",
+    "favourable": "favorable",
+    "favourably": "favorably",
+    "favouring": "favoring",
+    "favouritism": "favoritism",
+    "flavour": "flavor",
+    "flavoured": "flavored",
+    "flavours": "flavors",
+    "fulfils": "fulfills",
+    "honourable": "honorable",
+    "honourably": "honorably",
+    "honouring": "honoring",
+    "humour": "humor",
+    "jewellery": "jewelry",
+    "kilometre": "kilometer",
+    "kilometres": "kilometers",
+    "labouring": "laboring",
+    "millimetre": "millimeter",
+    "millimetres": "millimeters",
+    "neighbouring": "neighboring",
+    "odour": "odor",
+    "odours": "odors",
+    "skilful": "skillful",
+    "skilfully": "skillfully",
+    "traveller": "traveler",
+    "travellers": "travelers",
+    "vapour": "vapor",
+    "wilful": "willful",
+    "wilfully": "willfully",
+}
+US_EXACT_WORDS.update({us: uk for uk, us in UK_US_PAIRS.items()})
+UK_EXACT_WORDS.update(UK_US_PAIRS)
+
+# 'analyses' is also the plural noun and 'dialogue' is common in US prose, so neither is an objective error
+CONTEXT_WORDS_US = {
+    "analyses": "the US verb is 'analyzes'; the plural noun 'analyses' is fine",
+    "dialogue": "US-STYLE.md prefers 'dialog'",
 }
 
 # Context-dependent words: suggestions for editorial judgement (never hard failures)
@@ -410,18 +488,40 @@ PATTERNS_EN_US: list[tuple[re.Pattern[str], str, str]] = [
     *PATTERNS_EN_SHARED,
 ]
 
-IZE_RE = re.compile(r"\b([A-Za-z]+(?:ize|ized|izing|ization|izations|yze|yzed|yzing))\b", re.I)
+IZE_RE = re.compile(
+    r"\b([A-Za-z]+(?:[iy]z(?:e|es|ed|er|ers|ing|able)|iz(?:ation|ations|ational|ationally)))\b", re.I
+)
+# Stems that take -ise in UK English and -ize in US English. A list, because 'advise', 'revise',
+# 'exercise' and many others keep the 's' in both.
+UK_ISE_RE = re.compile(
+    r"\b((?:de|dis|re|un|over|under)?"
+    r"(?:anonym|apolog|author|capital|categor|central|character|commercial|computer|critic|custom|digit|econom|"
+    r"emphas|equal|familiar|fertil|final|formal|general|global|harmon|ideal|immun|incentiv|individual|industrial|"
+    r"initial|internal|item|jeopard|legal|legitim|local|material|maxim|mechan|memor|minim|mobil|modern|monet|"
+    r"monopol|neutral|normal|operational|optim|organ|penal|personal|polar|popular|priorit|privat|pseudonym|public|"
+    r"random|rational|real|recogn|revolution|scrutin|serial|social|special|stabil|standard|steril|subsid|summar|"
+    r"symbol|sympath|synchron|synthes|token|util|vandal|victim|virtual|visual)"
+    r"is(?:e|es|ed|er|ers|ing|able|ation|ations|ational|ationally)|(?:analy|cataly|paraly)s(?:ed|er|ers|ing|able))\b",
+    re.I,
+)
 WORD_RE = re.compile(r"\b([A-Za-z]+)\b")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
+# Markdown link destinations: '](path "title")' and '[label]: path'. Link text and titles stay prose.
+LINK_TARGET_RE = re.compile(r"(?<=\])\(\s*(?:<[^>\n]*>|(?:[^\s()]|\([^\s()]*\))+)")
+LINK_DEFINITION_RE = re.compile(r"^(\s*\[[^\]^][^\]]*\]:\s+)(?:<[^>\n]*>|\S*[/.#]\S+)")
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 URL_RE = re.compile(r"https?://\S+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 INLINE_DOUBLE_QUOTE_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
 INLINE_SINGLE_QUOTE_RE = re.compile(r"(?:(?<=^)|(?<=[\s(\[–-]))'([^'\n]+)'(?=$|[\s.,;:!?)\]])")
+# The curly apostrophe is also the closing mark, so one between two letters does not end the quotation
+INLINE_CURLY_SINGLE_QUOTE_RE = re.compile(r"‘(?:[^‘’\n]|(?<=\w)’(?=\w))+’")
 
 
 def strip_non_prose(line: str) -> str:
     line = INLINE_CODE_RE.sub("", line)
+    line = LINK_TARGET_RE.sub("(", line)
+    line = LINK_DEFINITION_RE.sub(r"\1", line)
     line = URL_RE.sub("", line)
     return line
 
@@ -589,7 +689,7 @@ def check_text(
         stripped = raw_line.strip()
         is_blockquote = stripped.startswith(">")
         line = strip_non_prose(raw_line)
-        quoted_spans = find_spans(line, (INLINE_DOUBLE_QUOTE_RE, INLINE_SINGLE_QUOTE_RE))
+        quoted_spans = find_spans(line, (INLINE_DOUBLE_QUOTE_RE, INLINE_SINGLE_QUOTE_RE, INLINE_CURLY_SINGLE_QUOTE_RE))
         proper_spans = find_spans(line, (PROPER_NAME_SPANS_RE,))
 
         if lang == "en":
@@ -622,6 +722,10 @@ def check_text(
                 in_q = is_blockquote or inside_spans(m.start(), m.end(), quoted_spans)
                 if low in UK_EXACT_WORDS:
                     record("error", in_q, idx, f"'{word}' -> {UK_EXACT_WORDS[low]}")
+                elif UK_ISE_RE.fullmatch(word):
+                    record("error", in_q, idx, f"UK -ise/-yse spelling '{word}'")
+                elif low in CONTEXT_WORDS_US:
+                    record("review", in_q, idx, f"'{word}' – {CONTEXT_WORDS_US[low]}")
 
             patterns = PATTERNS_EN_US
 
@@ -638,6 +742,11 @@ def check_text(
 
 
 def run_self_test() -> int:
+    if not __debug__:
+        # python -O removes every assert below, so a pass would mean nothing
+        print("SELF-TEST NOT RUN: start Python without -O or PYTHONOPTIMIZE.", file=sys.stderr)
+        return 2
+
     # 1. Clean British prose with double quotes, genuine -ize words and proper UI names ('Help Center')
     clean = (
         'Last month a 40-person firm pasted files into a free chatbot and later checked the Help Center. '

@@ -17,7 +17,7 @@ Use this optional sheet when drafting or editing for a US audience or a team pub
 | analyze, paralyze | analyse, paralyse |
 | behavior, color, favor, honor, labor, neighbor, rumor | behaviour, colour, favour, honour, labour, neighbour, rumour |
 | center, meter (unit), liter, theater, fiber | centre, metre (unit), litre, theatre, fibre |
-| catalog, dialog | catalogue, dialogue |
+| catalog, dialog box in a user interface (but dialogue for conversation) | catalogue, dialogue box |
 | gray | grey |
 | enroll, enrollment, fulfill, fulfillment, installment | enrol, enrolment, fulfil, fulfilment, instalment |
 | canceled, canceling, traveled, traveling, labeled, labeling, modeled, modeling, signaled, signaling, fueled, fueling | cancelled, travelled, labelled, modelled, signalled, fuelled |

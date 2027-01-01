@@ -8,6 +8,9 @@ All notable user-visible changes to this project are recorded here. The format f
 - `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
 - `tests/test_scripts.py`, tests for the checker, the export builder and the installer, run on every pull request (1 January 2027).
 
+### Changed
+- US style: "dialogue" is now the word for conversation and "dialog box" the one for a user interface. The checker hints only at "dialogue box" (1 January 2027).
+
 ### Fixed
 - The checker catches more US spellings in British text ("organizes", "analyzes", "organizer", "colorful") and more British ones in US text ("recognises", "modernise", "optimise").
 - The checker no longer rejects "Belize", "outsized" and similar words, labels in curly single quotes, Markdown link targets such as `color-guide.md` or, in US text, "analyses" and "dialogue".

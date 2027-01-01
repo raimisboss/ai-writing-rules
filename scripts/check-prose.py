@@ -329,10 +329,9 @@ UK_US_PAIRS = {
 US_EXACT_WORDS.update({us: uk for uk, us in UK_US_PAIRS.items()})
 UK_EXACT_WORDS.update(UK_US_PAIRS)
 
-# 'analyses' is also the plural noun and 'dialogue' is common in US prose, so neither is an objective error
+# 'analyses' is also the plural noun, so it is not an objective error
 CONTEXT_WORDS_US = {
     "analyses": "the US verb is 'analyzes'; the plural noun 'analyses' is fine",
-    "dialogue": "US-STYLE.md prefers 'dialog'",
 }
 
 # Context-dependent words: suggestions for editorial judgement (never hard failures)
@@ -433,6 +432,7 @@ PATTERNS_EN: list[tuple[re.Pattern[str], str, str]] = [
 # Objective mechanical errors vs editorial suggestions (US English)
 PATTERNS_EN_US: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b"), "error", "UK date format (use 'December 11, 2026')"),
+    (re.compile(r"\bdialogue box(?:es)?\b", re.I), "review", "in a user interface, US English uses 'dialog box'"),
     (re.compile(r"\butiliz(?:e|ed|ing)\b", re.I), "review", "prefer plain English 'use' unless context requires it"),
     *PATTERNS_EN_SHARED,
 ]

@@ -77,6 +77,15 @@ class CheckerTests(unittest.TestCase):
             "Disable it in crises: an unsurprising, uncompromising, overpromised and disenfranchised group.", "The organizer recognizes colorful results.",
         )
 
+    def test_us_mode_dialogue_is_conversation_and_dialog_box_is_interface(self) -> None:
+        for line in ("The dialogue with staff helped.", "Close the dialog box."):
+            self.assertNotIn("[review]", self.lint(line, "en-us").stdout, line)
+        for line in ("Close the dialogue box.", "Two Dialogue Boxes opened."):
+            result = self.lint(line, "en-us")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(result.stdout.count("[review]"), 1, result.stdout)
+            self.assertIn("dialog box", result.stdout)
+
     def test_curly_single_quotes_mark_a_ui_label(self) -> None:
         result = self.lint("Select ‘Customize’ in Settings, then ‘Don’t Organize’.")
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -105,6 +114,41 @@ class CheckerTests(unittest.TestCase):
         for line in ("[a](" + "\\(" * 2000, "[a](" + "(a" * 2000, "[a](" * 2000, "‘" + "s’ a" * 1000, "‘" + "s’ " * 1000 + "‘"):
             with self.subTest(line=line[:12]):
                 self.assertEqual(self.lint(line).returncode, 0)
+
+    def test_unusable_files_are_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            for name, content, reason in (
+                ("empty.md", b"", "empty"),
+                ("blank.md", b" \n\t\n", "empty"),
+                ("latin1.md", b"caf\xe9 notes\n", "UTF-8"),
+                ("utf16.md", "A note\n".encode("utf-16"), "UTF-8"),
+            ):
+                path = Path(temp) / name
+                path.write_bytes(content)
+                for extra in ((), ("--json",)):
+                    with self.subTest(name=name, extra=extra):
+                        result = run(ROOT, "scripts/check-prose.py", *extra, str(path))
+                        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                        self.assertIn(name, result.stderr)
+                        self.assertIn(reason, result.stderr)
+                        self.assertNotIn("Traceback", result.stderr)
+                        self.assertEqual(result.stdout, "")
+            piped = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "check-prose.py"), "-"],
+                input=b"caf\xe9\n", capture_output=True, timeout=30,
+            )
+            self.assertEqual(piped.returncode, 2)
+            self.assertIn(b"UTF-8", piped.stderr)
+            self.assertNotIn(b"Traceback", piped.stderr)
+            self.assertEqual(run(ROOT, "scripts/check-prose.py", "-", text="").returncode, 2)
+
+    def test_utf8_files_with_a_bom_or_windows_line_ends_are_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "windows.md"
+            path.write_bytes(b"\xef\xbb\xbfcaf\xc3\xa9 notes\r\nThe color is red.\r\n")
+            result = run(ROOT, "scripts/check-prose.py", str(path))
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("windows.md:2: [error] 'color'", result.stdout)
 
     def test_self_test_fails_when_asserts_are_off(self) -> None:
         self.assertEqual(run(ROOT, "scripts/check-prose.py", "--self-test").returncode, 0)

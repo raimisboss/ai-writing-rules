@@ -5,15 +5,27 @@ All notable user-visible changes to this project are recorded here. The format f
 ## [Unreleased]
 
 ### Added
-- `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
 - Rules on testing central claims (baseline, cost, evidence), placing failure modes beside the advice, everyday words and when to use the passive (1 January 2027).
+
+## [1.1.0] - 2027-01-01
+
+The checker finds more spelling errors with fewer false alarms, and the export builder and installer are safer. The British writing rules haven't changed.
+
+### Added
+- `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
 - `tests/test_scripts.py`, tests for the checker, the export builder and the installer, run on every pull request (1 January 2027).
+
+### Changed
+- US style: "dialogue" is now the word for conversation and "dialog box" the one for a user interface. The checker hints only at "dialogue box" (1 January 2027).
+- `AGENTS.md` has a section on changing this repository's scripts, tests and workflows. It doesn't affect the writing rules (1 January 2027).
 
 ### Fixed
 - The checker catches more US spellings in British text ("organizes", "analyzes", "organizer", "colorful") and more British ones in US text ("recognises", "modernise", "optimise").
 - The checker no longer rejects "Belize", "outsized" and similar words, labels in curly single quotes, Markdown link targets such as `color-guide.md` or, in US text, "analyses" and "dialogue".
 - `build-exports.py` stops and writes nothing when a reworded source would leave an export with the wrong language, or when an export would contain a relative link.
 - `build-exports.py --install` changes only rule files it wrote itself and keeps the previous version as a `.bak` file instead of deleting it. It does not follow links.
+- `check-prose.py` refuses an empty file, which used to pass, and gives a clear message for a file that is not UTF-8 instead of crashing. Both exit with code 2.
+- The README no longer mentions a Lithuanian Antigravity rule, which was removed before 1.0.0.
 - `check-prose.py --self-test` refuses to run under `python -O`, where it could not fail.
 
 ## [1.0.0] - 2026-12-31

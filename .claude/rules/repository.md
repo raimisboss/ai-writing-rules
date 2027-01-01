@@ -13,6 +13,14 @@ These rules apply when you work on this repository itself, not when you use the 
 - Verify exports are in sync: `python3 scripts/build-exports.py --check`
 - Lint prose drafts: `python3 scripts/check-prose.py <file>` (add `--stats`, `--script`, optional `--strict`)
 
+## Changing scripts, tests or workflows
+
+- Work on a branch and open a draft pull request. Merging needs Raimis's approval.
+- For a fix, reproduce the problem first and add a test that fails without the fix. Never delete, skip or weaken a test to get a pass.
+- Before review, run `python3 -m unittest discover -s tests`, `python3 scripts/check-prose.py --self-test` and `python3 scripts/build-exports.py --check`.
+- In the pull request, give the goal, the checks with their results and anything not tested. Another model reviews the work, not the one that wrote it.
+- The jobs in `.github/workflows/` are required checks on `main`. If you rename one, tell Raimis, because the branch rule needs the new name too.
+
 ## Changelog and releases
 
 - Every user-visible change (rules, style sheets, exports, checker) gets an entry under `## [Unreleased]` in `CHANGELOG.md` in the same pull request. Follow Keep a Changelog and Semantic Versioning.

@@ -10,7 +10,7 @@ Use this skill whenever brainstorming, drafting, rewriting, proofreading, editin
 
 ## Progressive-disclosure workflow
 
-1. **Read the core rules first:** load `RULES.md` (52 lines / ~1,100 words). Respect **"Project-specific rules override these."** and the 3-tier priority order.
+1. **Read the core rules first:** load `RULES.md`. Respect **"Project-specific rules override these."** and the 3-tier priority order.
 2. **Load only the matching format file:**
    - Ebooks or technical procedures → `formats/ebook.md`
    - LinkedIn posts or articles → `formats/linkedin.md`

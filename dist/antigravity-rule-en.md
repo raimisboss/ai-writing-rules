@@ -26,7 +26,7 @@ Format-specific guidance is included in the Format modules section below.
 
 Put the main point first and cut paragraphs that merely announce or repeat a point. Treat "diagnose, mechanism, steel-man, action" as one useful structure for analytical pieces, not a default. Use chronology only when order explains the outcome, a counterargument only when an alternative could change judgement and let worked examples stand alone. Examine incentives before blaming people, separate process from outcome and preserve uncertainty without moralising.
 
-- **Test central claims:** for a comparison, name the baseline; for a recommendation, state its main cost and the cost of doing nothing; for a factual claim, give the evidence or mechanism. If the material lacks these, narrow the claim, keep an opinion framed as opinion or flag the gap after the copy. Never invent a baseline, cost or figure to pass this test. When proofreading or line editing, flag gaps without changing the claim.
+- **Test central claims:** for a comparison, name the baseline; for a recommendation, state its main cost and the cost of doing nothing; for a factual claim, give the evidence or mechanism. If the material lacks these, narrow or cut the claim in the copy itself; a note after the copy does not make an unsupported claim publishable. Keep an opinion framed as opinion. Never invent a baseline, cost or figure to pass this test. When proofreading or line editing, flag gaps without changing the claim.
 - **Failure modes:** when recommending or explaining a tool, plan or workflow, put any supported failure that could change the reader's decision beside the advice, not in a closing caveat.
 
 ## Drafting, editing and discretion

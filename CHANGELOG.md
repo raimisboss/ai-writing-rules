@@ -4,12 +4,17 @@ All notable user-visible changes to this project are recorded here. The format f
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
+The checker finds more spelling errors with fewer false alarms, and the export builder and installer are safer. The British writing rules haven't changed.
+
 ### Added
 - `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
 - `tests/test_scripts.py`, tests for the checker, the export builder and the installer, run on every pull request (1 January 2027).
 
 ### Changed
 - US style: "dialogue" is now the word for conversation and "dialog box" the one for a user interface. The checker hints only at "dialogue box" (1 January 2027).
+- `AGENTS.md` has a section on changing this repository's scripts, tests and workflows. It doesn't affect the writing rules (1 January 2027).
 
 ### Fixed
 - The checker catches more US spellings in British text ("organizes", "analyzes", "organizer", "colorful") and more British ones in US text ("recognises", "modernise", "optimise").

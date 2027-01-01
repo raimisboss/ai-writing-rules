@@ -2,7 +2,7 @@
 
 Platform-agnostic writing rules for avoiding AI slop (British English and opt-in US English), style sheets and deterministic prose checker for **Gemini / Antigravity, Claude and ChatGPT**.
 
-Current version: **1.0.0** ([release notes](CHANGELOG.md)).
+Current version: **1.1.0** ([release notes](CHANGELOG.md)).
 
 ## Repository layout
 

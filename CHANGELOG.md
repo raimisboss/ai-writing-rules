@@ -22,19 +22,17 @@ The checker finds more spelling errors with fewer false alarms, and the export b
 - `build-exports.py` stops and writes nothing when a reworded source would leave an export with the wrong language, or when an export would contain a relative link.
 - `build-exports.py --install` changes only rule files it wrote itself and keeps the previous version as a `.bak` file instead of deleting it. It does not follow links.
 - `check-prose.py` refuses an empty file, which used to pass, and gives a clear message for a file that is not UTF-8 instead of crashing. Both exit with code 2.
-- The README no longer mentions a Lithuanian Antigravity rule, which was removed before 1.0.0.
 - `check-prose.py --self-test` refuses to run under `python -O`, where it could not fail.
 
 ## [1.0.0] - 2026-12-31
 
-First release: English writing rules (British, with opt-in US) for avoiding AI slop, their platform exports and the prose checker. Lithuanian and the voice-example files, listed under Added and Removed below, were in the repository before this release and are not part of it.
+First release: English writing rules (British, with opt-in US) for avoiding AI slop, their platform exports and the prose checker. The voice-example files, listed under Removed below, were in the repository before this release and are not part of it.
 
 ### Removed
 - The voice-example files: `WRITING-EXAMPLES.md`, `samples/`, `voice-guides/` and the private cases template. The rules are for avoiding AI slop, not imitating a writer.
-- Lithuanian: the style sheet, the three Lithuanian exports, `--lang lt` and the Lithuanian test briefs. They remain in the Git history.
 
 ### Added
-- Writing rules, British and Lithuanian style sheets, platform exports and the prose checker (first public version, 12 December 2026).
+- Writing rules, the British style sheet, platform exports and the prose checker (first public version, 12 December 2026).
 - Opt-in US English style sheet, `--lang en-us` checker mode and US exports.
 - `--json` output for `check-prose.py`, for CI and AI agents.
 - Rules on staged writing, a portability test and weighing clusters of flagged expressions, plus matching LinkedIn, comment and sales-page guidance. The ideas are adapted from FeedHive's [AI Slop Detector](https://github.com/FeedHive/ai-slop-detector) (MIT); the wording is our own (27 December 2026).

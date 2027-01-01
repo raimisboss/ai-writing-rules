@@ -444,38 +444,81 @@ ISE_RE = re.compile(r"[a-z]+is(?:e|es|ed|er|ers|ing|able|ation|ations|ational|at
 LYSE_RE = re.compile(r"(?:psychoana|ana|cata|dia|electro|hydro|para)lys(?:e|ed|er|ers|ing|able)", re.I)
 US_ISE_ALLOW_RE = re.compile(
     r"(?:counter|dis|en|disen|fore|im|in|mis|non|out|over|pre|re|super|un|under)?"
-    r"(?:[a-z]*(?:rais|prais|nois|pois|wis|guis|cruis|bruis|brais|chais)|"
+    r"(?:[a-z]*(?:rais|prais|nois|pois|wis|guis|cruis|bruis|brais|chais|eis)|"
     r"(?:ad|de|impro|re|super|tele)?vis|(?:a|counter|en|high|low|mid|moon|sun|up)?ris|"
     r"advertis|anis|appris|ceris|chastis|chemis|circumcis|compris|compromis|concis|demis|despis|enterpris|"
     r"excis|exercis|exorcis|expertis|franchis|incis|liais|malais|marquis|mayonnais|merchandis|mis|mortis|"
     r"paradis|practis|precis|premis|promis|repris|surmis|surpris|tortois|treatis|trellis|turquois|valis|"
-    r"bourgeois|hollandais|polonais|cris|dais|iris|mantis|metropolis|pelvis|"
+    r"bourgeois|hollandais|polonais|cris|dais|iris|mantis|metropolis|necropolis|pelvis|penis|ibis|clematis|epidermis|cannabis|portcullis|"
     r"ambrois|blais|denis|elis|elois|helois|kais|lois|louis)"
     r"(?:e|es|ed|er|ers|ing|able|ation|ations|ational|ationally)|disable",
     re.I,
 )
 WORD_RE = re.compile(r"\b([A-Za-z]+)\b")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
-# Markdown link destinations: '](path "title")' and '[label]: path'. Link text and titles stay prose, and so
-# does anything that Markdown would not read as a link, such as '[note]: two words'.
-_NESTED = r"[^\s()]"
-for _ in range(4):  # brackets nested up to four deep
-    _NESTED = rf"(?:[^\s()]|\({_NESTED}*\))"
-LINK_TARGET_RE = re.compile(rf"(?<=\])\(\s*(?:<[^>\n]*>|{_NESTED}+)(?=\s*\)|\s+[\"'(])")
+# A Markdown link definition, '[label]: path'. Anything Markdown would not read as one, such as
+# '[note]: two words', stays prose. Inline links are handled by blank_link_targets().
 LINK_DEFINITION_RE = re.compile(r"^( {0,3}\[[^\]^][^\]]*\]:)\s*(?:<[^>\n]*>|\S+)(?=\s*$|\s+[\"'(])")
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 URL_RE = re.compile(r"https?://\S+")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 INLINE_DOUBLE_QUOTE_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
 INLINE_SINGLE_QUOTE_RE = re.compile(r"(?:(?<=^)|(?<=[\s(\[–-]))'([^'\n]+)'(?=$|[\s.,;:!?)\]])")
-# The curly apostrophe is also the closing mark. One between two letters, or after an 's' with another
-# closing mark still to come ('Users’ Settings’), does not end the quotation.
-INLINE_CURLY_SINGLE_QUOTE_RE = re.compile(r"‘(?:[^‘’\n]|(?<=\w)’(?=\w)|(?<=[sS])’(?=\s[^‘\n]*’(?!\w)))+’")
+# The curly apostrophe is also the closing mark. One between two letters does not end the quotation. Nor does
+# one after an 's' if a closing mark is still to come and either the next word has a capital (‘Users’ Settings’)
+# or that later mark cannot be a possessive. Otherwise the quotation ends, so an error is not hidden.
+INLINE_CURLY_SINGLE_QUOTE_RE = re.compile(
+    r"‘(?:[^‘’\n]|(?<=\w)’(?=\w)|(?<=[sS])’(?=\s(?:[A-Z][^‘\n]*’(?!\w)|"
+    r"[^‘\n]*(?:(?<![sS])’(?!\w)|’(?=\s*(?:$|[.,;:!?)\]]))))))+’"
+)
+
+
+def link_target_end(line: str, start: int) -> int:
+    """Return where the link destination starting at `start` ends, or -1 if this is not a Markdown link."""
+    if line.startswith("<", start):
+        end = line.find(">", start) + 1
+        if not end:
+            return -1
+    else:
+        end, depth = start, 0
+        while end < len(line) and not line[end].isspace():
+            if line[end] == "\\" and line[end + 1 : end + 2] in ("(", ")", "\\"):
+                end += 1
+            elif line[end] == "(":
+                depth += 1
+                if depth > 32:  # the limit in CommonMark's own parser
+                    return -1
+            elif line[end] == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            end += 1
+        if depth or end == start:
+            return -1
+    rest = line[end:]
+    after = rest.lstrip()
+    closes = after.startswith(")") or (after != rest and after.startswith(('"', "'", "(")))
+    return end if closes else -1
+
+
+def blank_link_targets(line: str) -> str:
+    """Remove the path from '](path "title")'. Link text and titles stay, because readers see them."""
+    out: list[str] = []
+    pos = 0
+    while (mark := line.find("](", pos)) >= 0:
+        start = mark + 2
+        while start < len(line) and line[start].isspace():
+            start += 1
+        end = link_target_end(line, start)
+        out.append(line[pos : mark + 2])
+        pos = end if end >= 0 else mark + 2
+    out.append(line[pos:])
+    return "".join(out)
 
 
 def strip_non_prose(line: str) -> str:
     line = INLINE_CODE_RE.sub("", line)
-    line = LINK_TARGET_RE.sub("(", line)
+    line = blank_link_targets(line)
     line = LINK_DEFINITION_RE.sub(r"\1", line)
     line = URL_RE.sub("", line)
     return line

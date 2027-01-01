@@ -346,14 +346,19 @@ def is_generated(path: Path) -> bool:
 
 
 def set_aside(path: Path) -> None:
-    """Rename a file to the first free .bak name. Nothing is deleted, because it may hold edits."""
+    """Move a file to the first free .bak name, because it may hold edits."""
+    data = path.read_bytes()
     number = 1
     while True:
         backup = path.with_name(f"{path.name}.bak{number if number > 1 else ''}")
-        if not backup.exists() and not backup.is_symlink():
+        try:
+            # "x" creates the file or fails, so a file that appears at the last moment is never replaced
+            with backup.open("xb") as handle:
+                handle.write(data)
             break
-        number += 1
-    path.rename(backup)
+        except FileExistsError:
+            number += 1
+    path.unlink()
     print(f"Kept the previous {path.name} as {backup}")
 
 

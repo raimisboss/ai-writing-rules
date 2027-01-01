@@ -12,7 +12,7 @@ Generated targets (do not edit directly):
     - GEMINI.md                                (Gemini CLI)
     - AGENTS.md                                (Antigravity, Codex, Cursor, cross-agent tools)
     - .claude/rules/repository.md              (Claude Code: this repository's maintenance rules, which CLAUDE.md leaves out)
-    - dist/all-in-one.md                       (Bilingual UK+LT upload for Claude, ChatGPT, Gemini Gems)
+    - dist/all-in-one.md                       (British English upload for Claude, ChatGPT, Gemini Gems)
     - dist/all-in-one-us.md                    (Opt-in US English upload for US teams/projects)
     - dist/chatgpt-custom-instructions.txt     (<= 1,500 chars UK English for ChatGPT Custom Instructions)
     - dist/chatgpt-custom-instructions-us.txt  (<= 1,500 chars US English for ChatGPT Custom Instructions)
@@ -252,6 +252,12 @@ def build_all_targets() -> dict[Path, str]:
         + "- Rebuild and install the Antigravity rule: `python3 scripts/build-exports.py --install`\n"
         + "- Verify exports are in sync: `python3 scripts/build-exports.py --check`\n"
         + "- Lint prose drafts: `python3 scripts/check-prose.py <file>` (add `--stats`, `--script`, optional `--strict`)\n"
+        + "\n## Changing scripts, tests or workflows\n\n"
+        + "- Work on a branch and open a draft pull request. Merging needs Raimis's approval.\n"
+        + "- For a fix, reproduce the problem first and add a test that fails without the fix. Never delete, skip or weaken a test to get a pass.\n"
+        + "- Before review, run `python3 -m unittest discover -s tests`, `python3 scripts/check-prose.py --self-test` and `python3 scripts/build-exports.py --check`.\n"
+        + "- In the pull request, give the goal, the checks with their results and anything not tested. Another model reviews the work, not the one that wrote it.\n"
+        + "- The jobs in `.github/workflows/` are required checks on `main`. If you rename one, tell Raimis, because the branch rule needs the new name too.\n"
         + "\n## Changelog and releases\n\n"
         + "- Every user-visible change (rules, style sheets, exports, checker) gets an entry under `## [Unreleased]` in `CHANGELOG.md` in the same pull request. Follow Keep a Changelog and Semantic Versioning.\n"
         + "- A release moves the Unreleased entries under `## [x.y.z] - YYYY-MM-DD`, tags `vX.Y.Z` and publishes a GitHub release whose notes are that changelog section. Tags and releases need Raimis's approval.\n"

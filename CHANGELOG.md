@@ -4,6 +4,9 @@ All notable user-visible changes to this project are recorded here. The format f
 
 ## [Unreleased]
 
+### Added
+- Rules on testing central claims (baseline, cost, evidence), placing failure modes beside the advice, everyday words and when to use the passive (1 January 2027).
+
 ## [1.1.0] - 2027-01-01
 
 The checker finds more spelling errors with fewer false alarms, and the export builder and installer are safer. The British writing rules haven't changed.

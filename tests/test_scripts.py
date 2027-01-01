@@ -77,6 +77,15 @@ class CheckerTests(unittest.TestCase):
             "Disable it in crises: an unsurprising, uncompromising, overpromised and disenfranchised group.", "The organizer recognizes colorful results.",
         )
 
+    def test_us_mode_dialogue_is_conversation_and_dialog_box_is_interface(self) -> None:
+        for line in ("The dialogue with staff helped.", "Close the dialog box."):
+            self.assertNotIn("[review]", self.lint(line, "en-us").stdout, line)
+        for line in ("Close the dialogue box.", "Two Dialogue Boxes opened."):
+            result = self.lint(line, "en-us")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(result.stdout.count("[review]"), 1, result.stdout)
+            self.assertIn("dialog box", result.stdout)
+
     def test_curly_single_quotes_mark_a_ui_label(self) -> None:
         result = self.lint("Select ‘Customize’ in Settings, then ‘Don’t Organize’.")
         self.assertEqual(result.returncode, 0, result.stdout)

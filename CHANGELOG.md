@@ -6,6 +6,7 @@ All notable user-visible changes to this project are recorded here. The format f
 
 ### Added
 - `prompts/check-invented-details.md`, an optional check for invented details (31 December 2026).
+- Rules on testing central claims (baseline, cost, evidence), placing failure modes beside the advice, everyday words and when to use the passive (1 January 2027).
 
 ## [1.0.0] - 2026-12-31
 

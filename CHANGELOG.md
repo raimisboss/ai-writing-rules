@@ -13,6 +13,8 @@ All notable user-visible changes to this project are recorded here. The format f
 - The checker no longer rejects "Belize", "outsized" and similar words, labels in curly single quotes, Markdown link targets such as `color-guide.md` or, in US text, "analyses" and "dialogue".
 - `build-exports.py` stops and writes nothing when a reworded source would leave an export with the wrong language, or when an export would contain a relative link.
 - `build-exports.py --install` changes only rule files it wrote itself and keeps the previous version as a `.bak` file instead of deleting it. It does not follow links.
+- `check-prose.py` refuses an empty file, which used to pass, and gives a clear message for a file that is not UTF-8 instead of crashing. Both exit with code 2.
+- The README no longer mentions a Lithuanian Antigravity rule, which was removed before 1.0.0.
 - `check-prose.py --self-test` refuses to run under `python -O`, where it could not fail.
 
 ## [1.0.0] - 2026-12-31

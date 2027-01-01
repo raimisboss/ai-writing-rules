@@ -4,6 +4,7 @@
 Exit behaviour:
     - Exits 1 on objective spelling, date or punctuation [error] hits.
     - Exits 0 on editorial [review] or [quote-review] suggestions unless --strict is set.
+    - Exits 2, without checking anything, if a file is missing, unreadable, empty or not UTF-8.
     - A passing run establishes only that the implemented checks passed.
 
 Usage:
@@ -954,6 +955,21 @@ def run_self_test() -> int:
     return 0
 
 
+def read_prose(target: str) -> str:
+    """Read a file, or stdin for '-'. Raises ValueError with a message for the user if there is nothing to check."""
+    try:
+        data = sys.stdin.buffer.read() if target == "-" else Path(target).read_bytes()
+    except OSError as exc:
+        raise ValueError(f"Cannot read the file ({exc.strerror}): {target}") from exc
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"Not UTF-8 text: {target}. Save it as UTF-8 and try again.") from exc
+    if not text.strip():
+        raise ValueError(f"The file is empty, so nothing was checked: {target}")
+    return text.replace("\r\n", "\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check prose against Raimis Boss English (UK/US) rules.")
     parser.add_argument("files", nargs="*", help="Markdown or text files to check, or '-' for stdin")
@@ -976,16 +992,15 @@ def main() -> int:
     all_stats: list[dict[str, object]] = []
 
     for target in args.files:
-        if target == "-":
-            content = sys.stdin.read()
-            name = "<stdin>"
-        else:
-            path = Path(target)
-            if not path.is_file():
-                print(f"File not found: {target}", file=sys.stderr)
-                return 2
-            content = path.read_text(encoding="utf-8")
-            name = str(path)
+        if target != "-" and not Path(target).is_file():
+            print(f"File not found: {target}", file=sys.stderr)
+            return 2
+        try:
+            content = read_prose(target)
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 2
+        name = "<stdin>" if target == "-" else str(Path(target))
 
         errs, revs, stats = check_text(
             content,

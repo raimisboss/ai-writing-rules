@@ -9,7 +9,7 @@ Current version: **1.0.0** ([release notes](CHANGELOG.md)).
 Edit only the canonical source files, then run `python3 scripts/build-exports.py` to rebuild every platform export cleanly with zero drift.
 
 **Canonical sources (edit these):**
-- `RULES.md` – lean core rules (~1,100 words: project-override rule, priorities, voice, logic, editing, verification)
+- `RULES.md` – lean core rules (project-override rule, priorities, voice, logic, editing, verification)
 - `formats/` – on-demand format modules (`ebook.md`, `linkedin.md`, `youtube.md`, `email.md`)
 - `BRITISH-STYLE.md` – British spelling (`-ise`), idiom, double quotes, punctuation, dates, numbers and house style
 - `US-STYLE.md` – opt-in US English style sheet (`-ize`/`-yze`, US punctuation, dates and idiom)
@@ -27,17 +27,18 @@ Edit only the canonical source files, then run `python3 scripts/build-exports.py
 
 **Tooling and tests:**
 - `scripts/build-exports.py` – rebuilds all exports (`--install` also syncs `~/.gemini/config/rules/writing-rules-en.md`; `--check` verifies zero drift)
-- `scripts/check-prose.py` – deterministic English (`en` UK default, `--lang en-us` US) linter separating objective spelling/punctuation errors (exit `1`) from editorial review hints (exit `0`, or `1` with `--strict`), plus `--stats` / `--script` pacing at 130 WPM and `--self-test`. A passing run establishes only that implemented checks passed.
+- `scripts/check-prose.py` – deterministic English (`en` UK default, `--lang en-us` US) linter separating objective spelling/punctuation errors (exit `1`) from editorial review hints (exit `0`, or `1` with `--strict`), plus `--stats` / `--script` pacing at 130 WPM and `--self-test`. A missing, empty or non-UTF-8 file exits `2`. A passing run establishes only that implemented checks passed.
 - `prompts/check-invented-details.md` – optional second-model pass that removes details your request did not give
 - `tests/eval-prompts.md` – 11 evaluation briefs covering meaning protection, arithmetic, source tracing, continuity, procedures and clean copy across Gemini, Claude and ChatGPT (saved runs live in `tests/results/`)
-- `.github/workflows/check.yml` – GitHub Actions CI verifying export sync, checker self-tests and documentation linting on every push and pull request
+- `tests/test_scripts.py` – tests for the checker, the export builder and the installer
+- `.github/workflows/check.yml` – GitHub Actions CI verifying export sync, script tests, checker self-tests and documentation linting on every push and pull request
 - `.claude/rules/repository.md` – generated; gives Claude Code this repository's maintenance and changelog rules, which `CLAUDE.md` leaves out because users copy it as a writing adapter
 - `.claude/skills/raimis-writing/SKILL.md` – optional on-demand Claude Code skill that loads `RULES.md` plus only the matching format and language files without cluttering coding turns
 
 ## Setup by platform
 
 ### Gemini & Antigravity
-- **Antigravity IDE (global conditional rules):** run `python3 scripts/build-exports.py --install` (or copy `dist/antigravity-rule-en.md` and `dist/antigravity-rule-lt.md` to `~/.gemini/config/rules/writing-rules-en.md` and `~/.gemini/config/rules/writing-rules-lt.md`). Split by language so each rule stays well under Antigravity's 24 KB limit and loads only on matching prose tasks.
+- **Antigravity IDE (global conditional rules):** run `python3 scripts/build-exports.py --install` (or copy `dist/antigravity-rule-en.md` to `~/.gemini/config/rules/writing-rules-en.md`). The rule stays under Antigravity's 24 KB limit and loads only on matching prose tasks.
 - **Gemini Gems:** upload `dist/all-in-one.md` to the Gem's knowledge or instructions.
 - **Gemini CLI:** copy or symlink `GEMINI.md`, `formats/` and `BRITISH-STYLE.md` into your writing workspace.
 

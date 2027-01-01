@@ -106,6 +106,41 @@ class CheckerTests(unittest.TestCase):
             with self.subTest(line=line[:12]):
                 self.assertEqual(self.lint(line).returncode, 0)
 
+    def test_unusable_files_are_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            for name, content, reason in (
+                ("empty.md", b"", "empty"),
+                ("blank.md", b" \n\t\n", "empty"),
+                ("latin1.md", b"caf\xe9 notes\n", "UTF-8"),
+                ("utf16.md", "A note\n".encode("utf-16"), "UTF-8"),
+            ):
+                path = Path(temp) / name
+                path.write_bytes(content)
+                for extra in ((), ("--json",)):
+                    with self.subTest(name=name, extra=extra):
+                        result = run(ROOT, "scripts/check-prose.py", *extra, str(path))
+                        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                        self.assertIn(name, result.stderr)
+                        self.assertIn(reason, result.stderr)
+                        self.assertNotIn("Traceback", result.stderr)
+                        self.assertEqual(result.stdout, "")
+            piped = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "check-prose.py"), "-"],
+                input=b"caf\xe9\n", capture_output=True, timeout=30,
+            )
+            self.assertEqual(piped.returncode, 2)
+            self.assertIn(b"UTF-8", piped.stderr)
+            self.assertNotIn(b"Traceback", piped.stderr)
+            self.assertEqual(run(ROOT, "scripts/check-prose.py", "-", text="").returncode, 2)
+
+    def test_utf8_files_with_a_bom_or_windows_line_ends_are_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "windows.md"
+            path.write_bytes(b"\xef\xbb\xbfcaf\xc3\xa9 notes\r\nThe color is red.\r\n")
+            result = run(ROOT, "scripts/check-prose.py", str(path))
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("windows.md:2: [error] 'color'", result.stdout)
+
     def test_self_test_fails_when_asserts_are_off(self) -> None:
         self.assertEqual(run(ROOT, "scripts/check-prose.py", "--self-test").returncode, 0)
         result = run(ROOT, "-O", "scripts/check-prose.py", "--self-test")
